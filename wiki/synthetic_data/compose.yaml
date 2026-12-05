@@ -1,0 +1,16 @@
+# Пин: python:3.12.16-slim, sdv==2.2.0; прогнано на стенде 2026-12-06
+name: wiki-synthetic_data
+
+services:
+  sdv:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wiki-synthetic_data-sdv:sdv-2.2.0
+    mem_limit: 2g
+    working_dir: /app
+    volumes:
+      - ./:/app
+    # Держим контейнер запущенным, скрипт выполняем через docker compose exec
+    command: ["sleep", "infinity"]
+    # Портов наружу нет: сервис ничего не слушает
