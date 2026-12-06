@@ -1,0 +1,44 @@
+# postgres:16.4 + python:3.12.5-slim (psycopg 3.2.1, pandas 2.2.2); стенд собран по брифу, прогоном ещё не подтверждён
+name: wiki-data_analyst
+
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    environment:
+      # Локальный учебный стенд: вход без пароля, порт открыт только на 127.0.0.1
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: shop
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./:/work:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  python:
+    image: python:3.12.5-slim
+    mem_limit: 1g
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGDATABASE: shop
+    volumes:
+      - ./:/work:ro
+    working_dir: /work
+    # Ставим зависимости с пином версий и держим контейнер живым для exec
+    command: >
+      sh -c "pip install --no-cache-dir --quiet 'psycopg[binary]==3.2.1' 'pandas==2.2.2'
+      && touch /tmp/ready && sleep infinity"
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 10s
