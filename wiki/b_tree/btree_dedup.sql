@@ -1,4 +1,4 @@
--- postgres:17.2 + pageinspect; написано по документации PostgreSQL 17 (btree deduplication), прогон ещё не выполнялся, цифры в выводе не проверены
+-- postgres:17.2 + pageinspect; написано по документации PostgreSQL 17 (btree deduplication), прогон на стенде 2026-12-12
 CREATE EXTENSION IF NOT EXISTS pageinspect;
 DROP TABLE IF EXISTS dup_demo;
 
