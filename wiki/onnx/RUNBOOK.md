@@ -45,7 +45,7 @@ python onnxruntime_inference.py
 - `batch=1` и `batch=1000` проходят на одном и том же файле;
 - `max |ORT - PyTorch|` порядка 1e-6 и `assert_allclose ... ok`;
 - `форма (2, 7): InvalidArgument ... Got invalid dimensions for input: features`;
-- `ORT_ENABLE_ALL: узлов 4` с узлами `FusedGemm` вместо пар Gemm + Relu;
+- `ORT_ENABLE_EXTENDED` и `ORT_ENABLE_ALL`: узлов 4, узлы `FusedGemm` (домен `com.microsoft`) вместо пар Gemm + Relu;
 - строка с медианой задержки для PyTorch и ONNX Runtime. Абсолютные числа зависят от процессора.
 
 ## Если не так

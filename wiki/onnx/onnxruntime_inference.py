@@ -48,6 +48,7 @@ except Exception as exc:  # onnxruntime бросает свой класс ош�
 for name, level in [
     ("ORT_DISABLE_ALL", ort.GraphOptimizationLevel.ORT_DISABLE_ALL),
     ("ORT_ENABLE_BASIC", ort.GraphOptimizationLevel.ORT_ENABLE_BASIC),
+    ("ORT_ENABLE_EXTENDED", ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED),
     ("ORT_ENABLE_ALL", ort.GraphOptimizationLevel.ORT_ENABLE_ALL),
 ]:
     so = ort.SessionOptions()
@@ -55,7 +56,8 @@ for name, level in [
     so.optimized_model_filepath = str(HERE / f"optimized_{name.lower()}.onnx")
     ort.InferenceSession(str(MODEL_PATH), so, providers=["CPUExecutionProvider"])
     g = onnx.load(so.optimized_model_filepath).graph
-    print(f"{name}: узлов {len(g.node)}, {dict(Counter(n.op_type for n in g.node))}")
+    domains = sorted({n.domain or "ai.onnx" for n in g.node})
+    print(f"{name}: узлов {len(g.node)}, {dict(Counter(n.op_type for n in g.node))}, домены {domains}")
 
 
 # 7. Задержка одного запроса (batch=1): PyTorch eager против ONNX Runtime
