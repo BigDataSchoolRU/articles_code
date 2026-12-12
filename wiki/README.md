@@ -93,6 +93,3 @@
 | [apache_paimon](apache_paimon/) | [Apache Paimon](https://bigdataschool.ru/wiki/apache_paimon/) |
 | [agent_skills](agent_skills/) | [Agent Skills](https://bigdataschool.ru/wiki/agent_skills/) |
 - data_analyst | аналитик данных
-| [b_tree](b_tree/) | [B-tree](https://bigdataschool.ru/wiki/b_tree/) |
-| [onnx](onnx/) | [ONNX](https://bigdataschool.ru/wiki/onnx/) |
-| [data_profiling](data_profiling/) | [Data profiling](https://bigdataschool.ru/wiki/data_profiling/) |
