@@ -1,0 +1,19 @@
+# dbt-core 1.11.2; тесты not_null и unique
+version: 2
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: int_orders_enriched
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: mart_customer_revenue
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+  - name: mart_payment_methods
+    columns:
+      - name: method
+        data_tests: [not_null, unique]

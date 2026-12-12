@@ -1,0 +1,14 @@
+# dbt-duckdb 1.10.0; два target в одном файле DuckDB, разные схемы prod и ci
+shop:
+  target: ci
+  outputs:
+    prod:
+      type: duckdb
+      path: warehouse.duckdb
+      schema: prod
+      threads: 1
+    ci:
+      type: duckdb
+      path: warehouse.duckdb
+      schema: ci
+      threads: 1
