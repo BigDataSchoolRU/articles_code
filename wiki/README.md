@@ -95,3 +95,4 @@
 - data_analyst | аналитик данных
 | [b_tree](b_tree/) | [B-tree](https://bigdataschool.ru/wiki/b_tree/) |
 | [onnx](onnx/) | [ONNX](https://bigdataschool.ru/wiki/onnx/) |
+| [data_profiling](data_profiling/) | [Data profiling](https://bigdataschool.ru/wiki/data_profiling/) |
