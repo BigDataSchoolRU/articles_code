@@ -1,6 +1,6 @@
 # vortex-data==0.93.0 pylance==14.0.3 pyarrow==21.0.0 numpy==2.3.4; авторский демо-код, синтетические данные генерируются в скрипте
 """Сценарий 3: выборка N случайных строк по индексу (точечное чтение). Граничный случай для Parquet: декодируются целые страницы."""
-import os, re, statistics, sys, time
+import re, statistics, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +8,6 @@ import pyarrow as pa
 import pyarrow.dataset as pds
 import pyarrow.parquet as pq
 
-os.chdir(Path(__file__).resolve().parent)
 ROWS = 5_000_000
 REPEATS = 5
 DATA = Path("data")

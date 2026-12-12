@@ -1,6 +1,6 @@
 # duckdb==2.0.1 vortex-data==0.93.0 pyarrow==21.0.0 numpy==2.3.4; авторский демо-код, синтетические данные генерируются в скрипте
 """Сценарий 4: один SQL-запрос в DuckDB по Parquet и по Vortex через расширение vortex. Если расширение не ставится, демо падает с причиной."""
-import os, re, statistics, sys, time
+import re, statistics, sys, time
 from pathlib import Path
 
 import duckdb
@@ -8,7 +8,6 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-os.chdir(Path(__file__).resolve().parent)
 ROWS = 5_000_000
 REPEATS = 5
 DATA = Path("data")

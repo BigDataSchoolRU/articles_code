@@ -1,6 +1,6 @@
 # vortex-data==0.93.0 pylance==14.0.3 pyarrow==21.0.0 numpy==2.3.4; авторский демо-код, синтетические данные генерируются в скрипте
 """Сценарий 2: полный скан в Arrow и скан с фильтром по числовой и строковой колонке. Медиана из 5 повторов после прогрева."""
-import os, re, statistics, sys, time
+import re, statistics, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +8,6 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-os.chdir(Path(__file__).resolve().parent)
 ROWS = 5_000_000
 REPEATS = 5
 DATA = Path("data")
