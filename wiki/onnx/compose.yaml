@@ -1,0 +1,15 @@
+# Пины: python:3.12-slim, onnx==1.23.2 (из брифа), onnxruntime==1.23.2 (выбран автором кода; прогон показал, что он читает IR не выше 11, поэтому демо фиксируют ir_version явно)
+name: wiki-onnx
+services:
+  demo:
+    image: python:3.12-slim
+    mem_limit: 2g
+    working_dir: /tmp
+    # Каталог с хоста не монтируется: демо-скрипты передаются в контейнер через stdin (python - < файл)
+    command: ["sh", "-c", "pip install --no-cache-dir onnx==1.23.2 onnxruntime==1.23.2 numpy && touch /tmp/ready && sleep infinity"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 10s

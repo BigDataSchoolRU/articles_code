@@ -94,3 +94,4 @@
 | [agent_skills](agent_skills/) | [Agent Skills](https://bigdataschool.ru/wiki/agent_skills/) |
 - data_analyst | аналитик данных
 - b_tree | B-tree
+- onnx | ONNX
