@@ -1,4 +1,4 @@
-# python 3.12, pandas 2.2.3, numpy 2.1.3; иллюстрация механизма baseline/constraints/violations, НЕ реализация SageMaker Model Monitor или Vertex AI; на стенде ещё не прогонялось
+# python 3.12, pandas 2.2.3, numpy 2.1.3; иллюстрация механизма baseline/constraints/violations, НЕ реализация SageMaker Model Monitor или Vertex AI; прогон на стенде 2026-12-13
 """Мини-модель мониторинга: baseline по обучающим данным, отчёт о нарушениях на живой выборке,
 метрика качества по ground truth. Пороги и правила выбраны для примера, облачные сервисы
 по умолчанию работают иначе."""
