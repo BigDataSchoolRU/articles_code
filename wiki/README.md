@@ -96,3 +96,4 @@
 - b_tree | B-tree
 - onnx | ONNX
 - model_monitoring | model monitoring
+- multikollinearnost | Мультиколлинеарность

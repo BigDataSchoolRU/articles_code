@@ -1,0 +1,29 @@
+# Пины: образ python:3.12.7-slim, библиотеки numpy 1.26.4, pandas 2.2.3, scipy 1.14.1, statsmodels 0.14.4, scikit-learn 1.5.2 ставятся при старте контейнера. Конфигурация подготовлена под прогон.
+name: wiki-multikollinearnost
+
+services:
+  demo:
+    # Готовый образ с точным тегом, без сборки
+    image: python:3.12.7-slim
+    mem_limit: 2g
+    working_dir: /app
+    # Демо-скрипты монтируются из папки статьи только на чтение
+    volumes:
+      - ./vif_condition_number.py:/app/vif_condition_number.py:ro
+      - ./permutation_importance_clusters.py:/app/permutation_importance_clusters.py:ro
+    # Ставим закреплённые версии библиотек, отмечаем готовность файлом и держим контейнер живым
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir --disable-pip-version-check
+        numpy==1.26.4 pandas==2.2.3 scipy==1.14.1 statsmodels==0.14.4 scikit-learn==1.5.2
+        && touch /tmp/ready
+        && exec sleep infinity
+    # Портов нет: демо ничего не слушает, только считает
+    healthcheck:
+      test: ["CMD", "sh", "-c", "test -f /tmp/ready && python -c 'import statsmodels, sklearn'"]
+      interval: 5s
+      timeout: 20s
+      retries: 60
+      start_period: 300s
