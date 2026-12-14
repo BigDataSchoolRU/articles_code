@@ -1,0 +1,45 @@
+<!-- ClickHouse 26.8.62.8: storage policy hot_cold (local SSD + S3 на SeaweedFS через cache) и s3_only, по mergetree.mdx и storing-data.mdx -->
+<clickhouse>
+  <storage_configuration>
+    <disks>
+      <hot>
+        <type>local</type>
+        <path>/var/lib/clickhouse/hot/</path>
+      </hot>
+      <s3_cold>
+        <type>s3</type>
+        <endpoint>http://seaweedfs:8333/clickhouse/data/</endpoint>
+        <use_environment_credentials>false</use_environment_credentials>
+        <skip_access_check>true</skip_access_check>
+        <metadata_path>/var/lib/clickhouse/disks/s3_cold/</metadata_path>
+      </s3_cold>
+      <s3_cache>
+        <type>cache</type>
+        <disk>s3_cold</disk>
+        <path>/var/lib/clickhouse/s3cache/</path>
+        <max_size>2Gi</max_size>
+      </s3_cache>
+    </disks>
+    <policies>
+      <hot_cold>
+        <volumes>
+          <hot>
+            <disk>hot</disk>
+            <max_data_part_size_bytes>8388608</max_data_part_size_bytes>
+          </hot>
+          <cold>
+            <disk>s3_cache</disk>
+          </cold>
+        </volumes>
+        <move_factor>0.1</move_factor>
+      </hot_cold>
+      <s3_only>
+        <volumes>
+          <main>
+            <disk>s3_cache</disk>
+          </main>
+        </volumes>
+      </s3_only>
+    </policies>
+  </storage_configuration>
+</clickhouse>
