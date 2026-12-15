@@ -16,3 +16,4 @@
 | [dbt_state_slim_ci](dbt_state_slim_ci/) | [dbt slim CI на state и defer: как пересобирать только изменённые модели](https://bigdataschool.ru/blog/news/dbt-state-slim-ci/) |
 | [clickhouse_cost_optimization](clickhouse_cost_optimization/) | [Оптимизация стоимости ClickHouse: кодеки, tiered storage, TTL и лимиты вычислений на прогоне 26.8](https://bigdataschool.ru/blog/news/clickhouse-cost-optimization/) |
 | [kafka_peak_capacity](kafka_peak_capacity/) | [Почему Kafka держит обычный трафик и падает на пике: запас под отказ брокера, шторм повторов и отставание после всплеска](https://bigdataschool.ru/blog/news/kafka-peak-capacity/) |
+| [duckdb_polars_benchmark](duckdb_polars_benchmark/) | [Бенчмарк DuckDB и Polars: пять своих тестов, профилирование и поиск причины разрыва](https://bigdataschool.ru/blog/news/duckdb-polars-benchmark/) |
