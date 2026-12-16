@@ -1,0 +1,9 @@
+# compose.yaml для статьи environment_variable. Compose v2, образ python:3.12.7-slim (тег зафиксирован). Источник: документация Docker Compose, не прогон.
+name: wiki-environment_variable
+services:
+  envdemo:
+    image: python:3.12.7-slim
+    # Контейнер просто живёт, демо подаются в него через exec со stdin (host bind не используется)
+    command: ["sleep", "infinity"]
+    mem_limit: 256m
+    # Портов нет: стенду сеть не нужна

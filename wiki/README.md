@@ -97,3 +97,4 @@
 - onnx | ONNX
 - model_monitoring | model monitoring
 - multikollinearnost | Мультиколлинеарность
+- environment_variable | Environment variable
