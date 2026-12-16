@@ -36,7 +36,7 @@ def build(root: Path, saver):
         return {"messages": [{"role": "assistant", "content": f"Итог: {msgs[-1]['content']}"}]}
 
     def tools_node(state: State):
-        # Узел при возобновлении выполняется с начала, поэтому побочный эффект стоит ПОСЛЕ interrupt
+        # Побочный эффект (запись файла) стоит ПОСЛЕ interrupt: до решения человека файл не создаётся
         c = state["messages"][-1]["tool_calls"][0]
         args = dict(c["args"])
         decision = interrupt({"tool": c["name"], "args": args})
