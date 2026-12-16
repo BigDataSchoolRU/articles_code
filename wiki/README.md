@@ -100,3 +100,4 @@
 - environment_variable | Environment variable
 - data_mining | Data mining
 - nifi | NiFi
+- segmentation_image | Segmentation image

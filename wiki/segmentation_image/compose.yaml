@@ -1,0 +1,23 @@
+# Стенд: python:3.12.7-slim, зависимости ставятся при старте контейнера (нужна сеть: PyPI и download.pytorch.org).
+# Происхождение: конфигурация по документации Docker Compose; прогона на этом стенде ещё не было. Host bind не используется: демо копируется в контейнер через docker compose cp.
+name: wiki-segmentation_image
+
+services:
+  py:
+    image: python:3.12.7-slim
+    mem_limit: 4g
+    working_dir: /work
+    command:
+      - sh
+      - -c
+      - >-
+        mkdir -p /work
+        && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu
+        --extra-index-url https://pypi.org/simple
+        torch==2.14.0 torchvision==0.29.0
+        && touch /tmp/ready && sleep infinity
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 240
