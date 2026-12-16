@@ -116,3 +116,4 @@
 - mlflow | MLflow
 - data_virtualization | Виртуализация данных
 - rlhf | RLHF
+- zookeeper | ZooKeeper
