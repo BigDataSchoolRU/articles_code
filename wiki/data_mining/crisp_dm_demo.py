@@ -1,4 +1,4 @@
-# Пин: python 3.12.7 (образ python:3.12.7-slim), scikit-learn==1.5.2 (ставится в compose.yaml; numpy приходит зависимостью, pandas не нужен). Происхождение: код написан по документации scikit-learn и CRISP-DM 1.0; прогон на pandas упал, версия переписана на numpy-массивы и повторно не прогонялась.
+# Пин: python 3.12.7 (образ python:3.12.7-slim), scikit-learn==1.5.2 (ставится в compose.yaml; numpy приходит зависимостью, pandas не нужен). Происхождение: код написан по документации scikit-learn и CRISP-DM 1.0; прогон на pandas упал, версия переписана на numpy-массивы и проверена реальным прогоном selfcheck.sh на стенде 16.12.2026 (Python 3.12.7, scikit-learn 1.5.2).
 import os
 import tempfile
 
