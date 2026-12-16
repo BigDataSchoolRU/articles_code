@@ -1,4 +1,4 @@
-# torch 2.14.0 / torchvision 0.29.0, CPU, Python 3.12. Происхождение: API по документации https://docs.pytorch.org/vision/stable/models.html; пара версий torch/torchvision не проверена прогоном до первого запуска на стенде; числа в выводе появятся только после прогона.
+# torch 2.14.0 / torchvision 0.29.0, CPU, Python 3.12. Происхождение: API по документации https://docs.pytorch.org/vision/stable/models.html; пара версий проверена реальным прогоном selfcheck.sh на стенде 16.12.2026: скрипт печатает torch 2.14.0+cpu и torchvision 0.29.0+cpu.
 import os
 import tempfile
 

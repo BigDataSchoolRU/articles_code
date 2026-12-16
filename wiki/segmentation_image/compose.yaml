@@ -1,5 +1,5 @@
 # Стенд: python:3.12.7-slim, зависимости ставятся при старте контейнера (нужна сеть: PyPI и download.pytorch.org).
-# Происхождение: конфигурация по документации Docker Compose; прогона на этом стенде ещё не было. Host bind не используется: демо копируется в контейнер через docker compose cp.
+# Происхождение: конфигурация по документации Docker Compose, проверена реальным прогоном selfcheck.sh на стенде 16.12.2026. Host bind не используется: демо копируется в контейнер через docker compose cp.
 name: wiki-segmentation_image
 
 services:
