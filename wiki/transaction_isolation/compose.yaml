@@ -1,0 +1,38 @@
+# postgres:18.0 и python:3.12.7-slim-bookworm; файл составлен по документации образов, до прогона не запускался. 18.0 это первый релиз линии 18, актуальный патч сверяется с https://www.postgresql.org/docs/release/
+name: wiki-transaction_isolation
+
+services:
+  postgres:
+    image: postgres:18.0
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: demo
+      # Стенд без пароля: порт открыт только на 127.0.0.1. Для любой другой среды trust не годится.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      # Проверка по TCP: во время инициализации сервер слушает только unix-сокет и готовым ещё не считается
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  client:
+    # Контейнер с Python: из него запускаются демо, на хосте нужен только Docker.
+    # Каталог хоста не монтируется: файлы демо копируются в /demo командой docker compose cp.
+    image: python:3.12.7-slim-bookworm
+    mem_limit: 512m
+    init: true
+    working_dir: /demo
+    command: ["sleep", "infinity"]
+    environment:
+      # psycopg читает стандартные переменные libpq, поэтому в скриптах нет строки подключения
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGDATABASE: demo
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy

@@ -1,0 +1,2 @@
+# psycopg 3.2.3 под Python 3.12.7; пин выбран по документации psycopg, ставится внутри контейнера client
+psycopg[binary]==3.2.3

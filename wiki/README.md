@@ -108,3 +108,4 @@
 - tochnost_raspoznavaniya | Точность распознавания
 - prognozirovanie | Прогнозирование
 - spec_driven_development | Spec Driven Development
+- transaction_isolation | Изоляция транзакций
