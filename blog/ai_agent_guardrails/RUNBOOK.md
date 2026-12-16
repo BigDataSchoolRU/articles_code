@@ -66,6 +66,6 @@ python3 -m venv .venv
 ## Если не так
 
 - `ModuleNotFoundError: pydantic` — запускаете не тем интерпретатором, используйте `.venv/bin/python`.
-- В шаге 3 запись прошла — проверьте, что в `open_readonly` передан `uri=True`: без него `mode=ro` становится частью имени файла.
+- В шаге 3 запись прошла — проверьте, что `open_readonly` подключается через URI `mode=ro` с `uri=True`. В эталонном прогоне попытка без `uri=True` тоже закончилась `OperationalError: attempt to write a readonly database`, поэтому эта строка вывода не доказывает, что флаг нужен.
 - `attempt to write a readonly database` в шаге 5 — каталог `data/` недоступен на запись; запускайте из каталога с правом записи.
 - pytest пишет про cache — флаг `-p no:cacheprovider` уже стоит; проверьте версию pytest 8.3.4.
