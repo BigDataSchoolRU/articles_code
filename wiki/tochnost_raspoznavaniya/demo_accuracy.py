@@ -1,4 +1,4 @@
-# Демо к статье «Точность распознавания». Версии: Python 3 и scikit-learn не зафиксированы разведкой, фактические версии печатаются в начале вывода. Происхождение: код написан по описанию API sklearn.metrics (accuracy_score, confusion_matrix, precision_score, recall_score, f1_score), результат даёт реальный прогон selfcheck.sh.
+# Демо к статье «Точность распознавания». Пин: Python 3.12, numpy 2.5.5, scikit-learn 1.10.0 (версии реального прогона selfcheck.sh 16.12.2026). Происхождение: код написан по описанию API sklearn.metrics (accuracy_score, confusion_matrix, precision_score, recall_score, f1_score), результат даёт реальный прогон selfcheck.sh.
 import math
 import sys
 
