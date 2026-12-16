@@ -117,3 +117,4 @@
 - data_virtualization | Виртуализация данных
 - rlhf | RLHF
 - zookeeper | ZooKeeper
+- hive_wiki | Apache Hive
