@@ -1,0 +1,67 @@
+# Стенд: trinodb/trino:476, postgres:16.4, mysql:8.4.3. Происхождение: написан под прогон по брифу; теги с release notes не сверены, существование образов подтверждает только сам прогон.
+name: wiki-data_virtualization
+
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_DB: shop
+      # Пароль не хранится в файлах: берётся из переменной окружения хоста
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD}
+    volumes:
+      - ./init/pg_customers.sql:/docker-entrypoint-initdb.d/pg_customers.sql:ro
+    healthcheck:
+      # Проверка по TCP: временный сервер на этапе инициализации слушает только сокет
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d shop"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  mysql:
+    image: mysql:8.4.3
+    mem_limit: 1g
+    environment:
+      MYSQL_DATABASE: sales
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: ${DEMO_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DEMO_DB_PASSWORD}
+    volumes:
+      - ./init/my_orders.sql:/docker-entrypoint-initdb.d/my_orders.sql:ro
+    healthcheck:
+      # Проверка по TCP: на этапе инициализации сервер запущен без сети
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  trino:
+    image: trinodb/trino:476
+    mem_limit: 4g
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    environment:
+      # Каталоги читают пароль через ${ENV:DEMO_DB_PASSWORD}
+      DEMO_DB_PASSWORD: ${DEMO_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      # Один properties-файл = один каталог = один источник
+      - ./catalog/pg_shop.properties:/etc/trino/catalog/pg_shop.properties:ro
+      - ./catalog/my_sales.properties:/etc/trino/catalog/my_sales.properties:ro
+      - ./catalog/virt.properties:/etc/trino/catalog/virt.properties:ro
+      - ./federated_join.sql:/demo/federated_join.sql:ro
+      - ./explain_pushdown.sql:/demo/explain_pushdown.sql:ro
+    healthcheck:
+      # SELECT 1 проходит только когда координатор поднялся и в кластере есть активный worker
+      test: ["CMD-SHELL", "trino --execute 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 30s
+      retries: 20
+      start_period: 60s

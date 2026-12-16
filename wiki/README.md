@@ -114,3 +114,4 @@
 - feature_store | Feature Store
 - cqrs | CQRS
 - mlflow | MLflow
+- data_virtualization | Виртуализация данных
