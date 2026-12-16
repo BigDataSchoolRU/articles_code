@@ -1,0 +1,16 @@
+# Стенд: один контейнер python без host bind; файлы демо копируются внутрь через docker compose cp. Портов наружу нет.
+name: wiki-prognozirovanie
+services:
+  demo:
+    image: python:3.12.8-slim
+    mem_limit: 2g
+    working_dir: /app
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_ROOT_USER_ACTION: ignore
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys"]
+      interval: 2s
+      timeout: 5s
+      retries: 15

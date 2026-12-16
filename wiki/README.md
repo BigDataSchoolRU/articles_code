@@ -106,3 +106,4 @@
 - machine_learning | machine learning
 - klassifikacziya | Классификация
 - tochnost_raspoznavaniya | Точность распознавания
+- prognozirovanie | Прогнозирование

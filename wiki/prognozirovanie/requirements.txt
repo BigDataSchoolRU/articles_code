@@ -1,0 +1,5 @@
+# Пины для стенда на Python 3.12. Фактическая версия statsmodels печатается скриптом forecast.py в прогоне.
+statsmodels==0.14.4
+pandas==2.2.3
+numpy==2.1.3
+scipy==1.14.1
