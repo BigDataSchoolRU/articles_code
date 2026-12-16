@@ -1,0 +1,21 @@
+# Пин: образ python:3.12.8-slim-bookworm. Один контейнер для запуска демо, портов наружу нет, каталоги хоста не монтируются, библиотеки и веса лежат в tmpfs.
+name: wiki-rlhf
+
+services:
+  demo:
+    image: python:3.12.8-slim-bookworm
+    command: ["sleep", "infinity"]
+    init: true
+    stop_grace_period: 5s
+    working_dir: /work
+    # Лимит включает tmpfs: около 1.5 ГБ под библиотеки и веса плюс память самого процесса
+    mem_limit: 8g
+    environment:
+      HF_HOME: /deps/hf
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      MODEL_NAME: ${MODEL_NAME:-distilgpt2}
+    tmpfs:
+      # venv с torch и кэш весов живут в памяти контейнера, а не на диске хоста.
+      # exec обязателен: без него не загрузятся .so-библиотеки torch
+      - /deps:exec,size=3g

@@ -115,3 +115,4 @@
 - cqrs | CQRS
 - mlflow | MLflow
 - data_virtualization | Виртуализация данных
+- rlhf | RLHF
