@@ -1,0 +1,15 @@
+name: blog-serverless_ai_agent
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    environment:
+      # Доступ без пароля: порт открыт только на 127.0.0.1, стенд одноразовый
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

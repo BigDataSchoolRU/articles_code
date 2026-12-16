@@ -20,3 +20,4 @@
 | [ai_agent_guardrails](ai_agent_guardrails/) | [Guardrails для AI-агента: пять ограничений ущерба на Pydantic и SQLite с прогоном pytest](https://bigdataschool.ru/blog/news/ai-agent-guardrails/) |
 | [json_type_text_search](json_type_text_search/) | [Как искать по тексту внутри JSON в ClickHouse с типом JSON и text-индексом](https://bigdataschool.ru/blog/news/json-type-text-search/) |
 | [coding_agent_harness](coding_agent_harness/) | [Coding agent harness с нуля: цикл, tools и контроль состояния](https://bigdataschool.ru/blog/news/coding-agent-harness/) |
+| [serverless_ai_agent](serverless_ai_agent/) | [Serverless ИИ-агент на LangGraph: как вынести состояние из процесса и запустить агента как функцию](https://bigdataschool.ru/blog/news/serverless-ai-agent/) |
