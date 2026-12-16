@@ -98,3 +98,4 @@
 - model_monitoring | model monitoring
 - multikollinearnost | Мультиколлинеарность
 - environment_variable | Environment variable
+- data_mining | Data mining

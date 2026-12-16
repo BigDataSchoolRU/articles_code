@@ -1,0 +1,19 @@
+# Пин: образ python:3.12.7-slim, scikit-learn==1.5.2. Происхождение: написано по документации Docker Compose; на момент написания не прогонялось. Host bind не используется: скрипт передаётся в контейнер через stdin.
+name: wiki-data_mining
+
+services:
+  python:
+    image: python:3.12.7-slim
+    mem_limit: 2g
+    environment:
+      PIP_ROOT_USER_ACTION: ignore
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Ставим точную версию scikit-learn и держим контейнер живым для exec
+    command: ["sh", "-c", "pip install --no-cache-dir scikit-learn==1.5.2 && sleep infinity"]
+    # Здоровым контейнер становится только после установки пакета
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sklearn"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 10s
