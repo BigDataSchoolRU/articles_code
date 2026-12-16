@@ -1,0 +1,147 @@
+# Пин: Langfuse 3.63.0 (web и worker), ClickHouse 24.8.4.13, PostgreSQL 16.4, Redis 7.4.1, LocalStack 4.4.0 (только сервис S3). Происхождение: состав сервисов и переменные записаны по памяти об официальном docker-compose Langfuse v3, с документацией не сверены. Два прогона 2026-12-16 до старта сервисов не дошли: образ MinIO не скачался ни с Docker Hub (pull access denied), ни с quay.io (401 Unauthorized). Поэтому S3-совместимое хранилище заменено на LocalStack. Тег LocalStack, совместимость Langfuse с ним и остальные теги и переменные проверяет следующий прогон.
+name: wiki-langfuse
+
+# Общие переменные web и worker. Секретов в файле нет: значения приходят из окружения,
+# без них compose остановится с понятной ошибкой.
+x-langfuse-env: &langfuse-env
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD}@postgres:5432/postgres
+  SALT: ${SALT:?задайте SALT}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?задайте ENCRYPTION_KEY, 64 hex-символа}
+  NEXTAUTH_URL: http://127.0.0.1:3000
+  NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?задайте NEXTAUTH_SECRET}
+  TELEMETRY_ENABLED: "false"
+  # ClickHouse: хранилище трейсов, наблюдений и оценок
+  CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+  CLICKHOUSE_URL: http://clickhouse:8123
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?задайте CLICKHOUSE_PASSWORD}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  # S3-совместимое хранилище: сюда web складывает сырые события до обработки.
+  # LocalStack подпись запросов не проверяет, но клиенту S3 пара ключей всё равно нужна
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: us-east-1
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: test
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?задайте S3_SECRET_ACCESS_KEY}
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://localstack:4566
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+  # Redis: очередь заданий между web и worker
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_AUTH: ${REDIS_AUTH:?задайте REDIS_AUTH}
+  # Начальная организация, проект и пара API-ключей создаются при первом старте
+  LANGFUSE_INIT_ORG_ID: wiki-org
+  LANGFUSE_INIT_ORG_NAME: Wiki Demo
+  LANGFUSE_INIT_PROJECT_ID: wiki-project
+  LANGFUSE_INIT_PROJECT_NAME: wiki-langfuse
+  LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?задайте LANGFUSE_PUBLIC_KEY}
+  LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?задайте LANGFUSE_SECRET_KEY}
+  LANGFUSE_INIT_USER_EMAIL: demo@example.com
+  LANGFUSE_INIT_USER_NAME: demo
+  LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:?задайте LANGFUSE_INIT_USER_PASSWORD}
+
+services:
+  # Web: интерфейс и публичный API, принимает события от приложения
+  langfuse-web:
+    image: langfuse/langfuse:3.63.0
+    mem_limit: 2g
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      <<: *langfuse-env
+
+  # Worker: забирает задания из очереди и пишет события в ClickHouse
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3.63.0
+    mem_limit: 2g
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    environment:
+      <<: *langfuse-env
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8.4.13
+    mem_limit: 4g
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?задайте CLICKHOUSE_PASSWORD}
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  # LocalStack: S3-совместимое хранилище сырых событий (эмулятор S3, данные живут в контейнере).
+  # Стоит на месте MinIO: образ MinIO при прогонах не скачался ни с Docker Hub, ни с quay.io
+  localstack:
+    image: localstack/localstack:4.4.0
+    mem_limit: 1g
+    restart: unless-stopped
+    environment:
+      SERVICES: s3
+    healthcheck:
+      # Проверка готовности заодно создаёт бакет langfuse: сервис healthy только когда бакет есть
+      test: ["CMD-SHELL", "awslocal s3api head-bucket --bucket langfuse >/dev/null 2>&1 || awslocal s3 mb s3://langfuse"]
+      interval: 5s
+      timeout: 15s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    image: redis:7.4.1
+    mem_limit: 512m
+    restart: unless-stopped
+    command: >
+      --requirepass ${REDIS_AUTH:?задайте REDIS_AUTH}
+      --maxmemory-policy noeviction
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # PostgreSQL: транзакционные данные (пользователи, проекты, API-ключи)
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
+  clickhouse_data:
+  clickhouse_logs:
