@@ -1,0 +1,21 @@
+# Пин версии: образ python:3.12.8-slim и scikit-learn==1.6.1 выбраны по памяти автора, наличие тега на Docker Hub и версии на PyPI до прогона не проверены.
+name: wiki-klassifikacziya
+
+services:
+  app:
+    image: python:3.12.8-slim
+    mem_limit: 2g
+    working_dir: /app
+    environment:
+      PIP_NO_CACHE_DIR: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # host bind запрещён: код демо копируется в контейнер командой docker compose cp, зависимость ставим из command
+    # ставим scikit-learn, помечаем готовность и держим контейнер живым для docker compose exec
+    command: ["sh", "-c", "mkdir -p /app && pip install scikit-learn==1.6.1 && touch /tmp/ready && exec sleep infinity"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 20s
+    # портов нет: пример работает только внутри контейнера

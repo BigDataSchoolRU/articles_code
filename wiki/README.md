@@ -104,3 +104,4 @@
 - spark_sql | Spark SQL
 - object_detection | Object detection
 - machine_learning | machine learning
+- klassifikacziya | Классификация

@@ -1,0 +1,2 @@
+# Пин версии: scikit-learn 1.6.1 выбран по памяти автора, по release notes (https://scikit-learn.org/stable/whats_new.html) до прогона не сверен.
+scikit-learn==1.6.1
