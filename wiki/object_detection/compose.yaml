@@ -1,0 +1,26 @@
+# Пин: python:3.12-slim, torch 2.9.0, torchvision 0.24.0 (CPU). Происхождение: конфигурация автора демо, версии из брифа, сверить перед публикацией.
+name: wiki-object_detection
+
+services:
+  demo:
+    image: python:3.12-slim
+    mem_limit: 4g
+    environment:
+      TORCH_HOME: /tmp/torch
+      PIP_ROOT_USER_ACTION: ignore
+    # Порты не публикуются, host bind не используется: скрипты передаются через stdin команды exec.
+    # Ставим CPU-сборку torch, отмечаем готовность файлом и держим контейнер живым для docker compose exec.
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir torch==2.9.0 torchvision==0.24.0
+        --index-url https://download.pytorch.org/whl/cpu
+        --extra-index-url https://pypi.org/simple
+        && touch /tmp/ready && sleep infinity
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 120
+      start_period: 30s
