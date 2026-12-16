@@ -109,3 +109,4 @@
 - prognozirovanie | Прогнозирование
 - spec_driven_development | Spec Driven Development
 - transaction_isolation | Изоляция транзакций
+- llm_gateway | AI Gateway

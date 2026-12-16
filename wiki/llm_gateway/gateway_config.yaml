@@ -1,0 +1,50 @@
+# Конфиг LiteLLM Proxy для образа main-v1.72.6-stable. Происхождение: составлен по документации docs.litellm.ai (proxy config, reliability), НЕ прогонялся; поведение mock_response и fallback подтвердит первый прогон.
+
+model_list:
+  # Алиас chat: две модели (deployment) под одним именем.
+  # Приложение знает только имя chat, шлюз сам выбирает, кому отдать запрос.
+  # mock_response: прокси отвечает этим текстом и не ходит к провайдеру, платный ключ не нужен.
+  - model_name: chat
+    litellm_params:
+      model: openai/mock-a
+      api_key: os.environ/UPSTREAM_STUB_KEY
+      mock_response: "chat/A: ответ первой модели пула"
+    model_info:
+      id: chat-a
+  - model_name: chat
+    litellm_params:
+      model: openai/mock-b
+      api_key: os.environ/UPSTREAM_STUB_KEY
+      mock_response: "chat/B: ответ второй модели пула"
+    model_info:
+      id: chat-b
+
+  # Алиас chat-unstable: «провайдер», который не отвечает.
+  # Порт 9 внутри контейнера закрыт, соединение отклоняется сразу.
+  - model_name: chat-unstable
+    litellm_params:
+      model: openai/dead-upstream
+      api_base: http://127.0.0.1:9/v1
+      api_key: os.environ/UPSTREAM_STUB_KEY
+    model_info:
+      id: unstable-dead
+
+  # Тот же мёртвый бэкенд, но без правила fallback: контрольный случай.
+  - model_name: chat-no-fallback
+    litellm_params:
+      model: openai/dead-upstream
+      api_base: http://127.0.0.1:9/v1
+      api_key: os.environ/UPSTREAM_STUB_KEY
+    model_info:
+      id: nofallback-dead
+
+litellm_settings:
+  # Без повторов: отказ сразу ведёт к fallback, демо не ждёт ретраев
+  num_retries: 0
+  request_timeout: 10
+  # Правило fallback: если chat-unstable упал, запрос уходит в пул chat
+  fallbacks: [{"chat-unstable": ["chat"]}]
+
+general_settings:
+  # Ключ шлюза берётся из переменной окружения контейнера
+  master_key: os.environ/LITELLM_MASTER_KEY
