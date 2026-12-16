@@ -111,3 +111,4 @@
 - transaction_isolation | Изоляция транзакций
 - llm_gateway | AI Gateway
 - langfuse | Langfuse
+- feature_store | Feature Store
