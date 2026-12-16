@@ -101,3 +101,4 @@
 - data_mining | Data mining
 - nifi | NiFi
 - segmentation_image | Segmentation image
+- spark_sql | Spark SQL

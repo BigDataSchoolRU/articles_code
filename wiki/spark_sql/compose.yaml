@@ -1,0 +1,19 @@
+# Источник: собрано по документации Docker Compose и образа apache/spark; тег 4.0.2 взят из брифа и на Docker Hub не проверен до прогона. Скрипт в контейнер доставляется через docker compose cp, bind-монтирования нет.
+name: wiki-spark_sql
+
+services:
+  spark:
+    image: apache/spark:4.0.2
+    # Контейнер просто живёт, скрипт копируется и запускается через docker compose cp / exec
+    entrypoint: ["sleep", "infinity"]
+    mem_limit: 4g
+    environment:
+      HOME: /tmp
+    ports:
+      # Spark UI доступен только пока идёт запуск скрипта
+      - "127.0.0.1:4040:4040"
+    healthcheck:
+      test: ["CMD-SHELL", "test -x /opt/spark/bin/spark-submit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
