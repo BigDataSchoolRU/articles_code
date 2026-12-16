@@ -107,3 +107,4 @@
 - klassifikacziya | Классификация
 - tochnost_raspoznavaniya | Точность распознавания
 - prognozirovanie | Прогнозирование
+- spec_driven_development | Spec Driven Development
