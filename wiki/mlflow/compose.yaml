@@ -1,0 +1,31 @@
+# MLflow 3.1.0, образ ghcr.io/mlflow/mlflow:v3.1.0. Происхождение: тег взят по памяти, с release notes не сверен (разведки не было), на стенде не прогонялся; первый прогон его подтверждает или опровергает.
+name: wiki-mlflow
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+    mem_limit: 2g
+    # Метаданные (эксперименты, запуски, параметры, метрики) идут в SQLite,
+    # файлы артефактов сервер принимает по HTTP и кладёт в /mlflow/artifacts.
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --workers 1
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      # Только именованный том, каталог хоста не монтируется.
+      # Демо-скрипты попадают в контейнер через docker compose cp (см. RUNBOOK.md).
+      - mlflow_data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mlflow_data:

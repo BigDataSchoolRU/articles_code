@@ -113,3 +113,4 @@
 - langfuse | Langfuse
 - feature_store | Feature Store
 - cqrs | CQRS
+- mlflow | MLflow
