@@ -1,0 +1,2 @@
+# Пин версии scikit-learn: stable-версия не подтверждена release notes, сверить на стенде
+scikit-learn==1.7.2

@@ -1,0 +1,18 @@
+# Стенд: один сервис python; образ с точным тегом, порты не публикуются, host bind нет (демо копируется через docker compose cp). Происхождение: написано по документации Docker Compose, не прогонялось отдельно
+name: wiki-machine_learning
+services:
+  python:
+    image: python:3.12.8-slim
+    mem_limit: 2g
+    working_dir: /app
+    environment:
+      PIP_ROOT_USER_ACTION: ignore
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    # Ставим scikit-learn (версия та же, что в requirements.txt) и держим контейнер живым для cp и exec
+    command: ["sh", "-c", "mkdir -p /app && pip install --no-cache-dir scikit-learn==1.7.2 && touch /tmp/ready && sleep infinity"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 20s
