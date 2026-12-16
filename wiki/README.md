@@ -112,3 +112,4 @@
 - llm_gateway | AI Gateway
 - langfuse | Langfuse
 - feature_store | Feature Store
+- cqrs | CQRS

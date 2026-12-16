@@ -1,0 +1,84 @@
+# Версии: postgres:17.2, apache/kafka:3.9.0 (KRaft), redis:7.4.1, python:3.12.8-slim. Происхождение: написано для стенда wiki-cqrs, на момент сдачи файл не прогонялся; не копия из документации.
+name: wiki-cqrs
+
+services:
+  # Модель записи: нормализованные таблицы заказов
+  postgres:
+    image: postgres:17.2
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: shop
+      # Учебный стенд без пароля: порт открыт только на 127.0.0.1
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  # Канал событий: один узел Kafka в режиме KRaft, без ZooKeeper
+  kafka:
+    image: apache/kafka:3.9.0
+    mem_limit: 2g
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # INTERNAL для контейнеров стенда, HOST для клиентов с вашей машины
+      KAFKA_LISTENERS: INTERNAL://:19092,HOST://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:19092,HOST://127.0.0.1:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xmx768m -Xms256m"
+    ports:
+      - "127.0.0.1:29092:29092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:19092 > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 15s
+      retries: 30
+      start_period: 30s
+
+  # Модель чтения: денормализованные представления заказов
+  redis:
+    image: redis:7.4.1
+    mem_limit: 512m
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Контейнер с Python: в нём запускаются демо-скрипты, версия интерпретатора закреплена.
+  # Каталог хоста не монтируется: файлы примера копируются в /demo командой docker compose cp.
+  demo:
+    image: python:3.12.8-slim
+    mem_limit: 512m
+    init: true
+    working_dir: /demo
+    command: ["sleep", "infinity"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PG_DSN: "host=postgres port=5432 dbname=shop user=postgres"
+      KAFKA_BOOTSTRAP: "kafka:19092"
+      REDIS_HOST: "redis"
+      REDIS_PORT: "6379"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
