@@ -1,5 +1,5 @@
 # kafka_consumer_offsets_internals: apache/kafka 4.3.2 (образ из compose.yaml), Python stdlib. Реальный брокер.
-# Сценарий: группа demo читает часть записей, коммитит офсеты, смотрим CURRENT-OFFSET / LOG-END-OFFSET / LAG.
+# Сценарий: группа orders-app читает часть записей, коммитит офсеты, смотрим CURRENT-OFFSET / LOG-END-OFFSET / LAG.
 import sys
 from pathlib import Path
 

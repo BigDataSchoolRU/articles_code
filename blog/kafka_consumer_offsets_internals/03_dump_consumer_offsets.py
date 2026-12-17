@@ -1,5 +1,5 @@
 # kafka_consumer_offsets_internals: apache/kafka 4.3.2 (образ из compose.yaml), Python stdlib. Реальный брокер.
-# Сценарий: находим партицию __consumer_offsets группы demo и читаем сегмент через kafka-dump-log --offsets-decoder.
+# Сценарий: находим партицию __consumer_offsets группы orders-app и читаем сегмент через kafka-dump-log --offsets-decoder.
 import sys
 from pathlib import Path
 
@@ -43,5 +43,5 @@ if len(lines) > 60:
 matched = [l for l in lines if f'"group":"{kcli.GROUP}","topic":"{kcli.TOPIC}"' in l]
 print(f"записей коммита офсета группы {kcli.GROUP} по топику {kcli.TOPIC}: {len(matched)}")
 if not matched:
-    kcli.fail("в сегменте нет записей коммита группы demo")
+    kcli.fail(f"в сегменте нет записей коммита группы {kcli.GROUP}")
 print("OK: коммиты группы найдены в __consumer_offsets")

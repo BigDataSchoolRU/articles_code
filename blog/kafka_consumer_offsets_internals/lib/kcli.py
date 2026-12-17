@@ -6,7 +6,7 @@ import time
 BIN = "/opt/kafka/bin/"
 BOOT = "localhost:9092"
 TOPIC = "demo-topic"
-GROUP = "demo"
+GROUP = "orders-app"
 
 
 def fail(msg):
