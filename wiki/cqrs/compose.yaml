@@ -1,4 +1,4 @@
-# Версии: postgres:17.2, apache/kafka:3.9.0 (KRaft), redis:7.4.1, python:3.12.8-slim. Происхождение: написано для стенда wiki-cqrs, на момент сдачи файл не прогонялся; не копия из документации.
+# Версии: postgres:17.2, apache/kafka:3.9.0 (KRaft), redis:7.4.1, python:3.12.8-slim. Происхождение: проверено прогоном на стенде 2026-12-17.
 name: wiki-cqrs
 
 services:
