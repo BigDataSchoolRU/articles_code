@@ -1,4 +1,4 @@
-# langgraph==1.2.19, langgraph-checkpoint-postgres==3.3.0, langchain-core==1.9.5; граф по примеру handoffs из документации LangChain, модель заменена fake-моделью (написано для статьи, на стенде не подтверждено до прогона)
+# langgraph==1.2.19, langgraph-checkpoint-postgres==3.3.0, langchain-core==1.9.5; граф по примеру handoffs из документации LangChain, модель заменена fake-моделью (написано для статьи)
 import time
 from typing import NotRequired
 
