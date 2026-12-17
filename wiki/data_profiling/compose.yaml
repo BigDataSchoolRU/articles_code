@@ -1,0 +1,21 @@
+# Пин: postgres:16.4. Происхождение: собрано по документации образа postgres (POSTGRES_* переменные); фактический прогон фиксируется в run_output.txt.
+name: wiki-data_profiling
+
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: profiling
+      # Демо-стенд слушает только 127.0.0.1, поэтому пароль не нужен
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    # init.sql не монтируется в docker-entrypoint-initdb.d: его загружает отдельный шаг через psql,
+    # так ошибка SQL или прав на файл не роняет контейнер, а видна в выводе psql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d profiling"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s

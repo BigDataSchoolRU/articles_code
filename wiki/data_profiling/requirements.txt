@@ -1,0 +1,3 @@
+# Пины версий для profile_pandas.py. Происхождение: выбраны автором; фактически установленные версии печатает profile_pandas.py в run_output.txt.
+pandas==2.2.3
+psycopg2-binary==2.9.10
