@@ -1,0 +1,18 @@
+# Пин: образ LiteLLM proxy, тег main-v1.77.3-stable. Происхождение: тег выбран по соглашению об именовании релизов LiteLLM, существование тега перед прогоном не проверялось; при ошибке pull см. RUNBOOK, раздел «если не так».
+name: wiki-llm_routing
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-v1.77.3-stable
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s

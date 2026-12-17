@@ -119,3 +119,4 @@
 - zookeeper | ZooKeeper
 - hive_wiki | Apache Hive
 - data_profiling | data profiling
+- llm_routing | LLM routing

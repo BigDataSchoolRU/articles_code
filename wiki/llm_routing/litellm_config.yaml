@@ -1,0 +1,18 @@
+# Пин: LiteLLM proxy (образ из compose.yaml). Происхождение: проверено прогоном на стенде 2026-12-17.
+model_list:
+  # Алиас «strong»: дорогая модель. Ответ имитируется mock_response, реальный провайдер не вызывается.
+  - model_name: strong
+    litellm_params:
+      model: openai/mock-strong
+      mock_response: "ответ от strong"
+  # Алиас «cheap»: дешёвая модель, она же запасной вариант.
+  - model_name: cheap
+    litellm_params:
+      model: openai/mock-cheap
+      mock_response: "ответ от cheap"
+
+router_settings:
+  # При отказе группы strong роутер переходит на группу cheap
+  fallbacks: [{"strong": ["cheap"]}]
+  # Повторы выключены, чтобы fallback был виден сразу
+  num_retries: 0
