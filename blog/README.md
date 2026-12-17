@@ -21,3 +21,4 @@
 | [json_type_text_search](json_type_text_search/) | [Как искать по тексту внутри JSON в ClickHouse с типом JSON и text-индексом](https://bigdataschool.ru/blog/news/json-type-text-search/) |
 | [coding_agent_harness](coding_agent_harness/) | [Coding agent harness с нуля: цикл, tools и контроль состояния](https://bigdataschool.ru/blog/news/coding-agent-harness/) |
 | [serverless_ai_agent](serverless_ai_agent/) | [Serverless ИИ-агент на LangGraph: как вынести состояние из процесса и запустить агента как функцию](https://bigdataschool.ru/blog/news/serverless-ai-agent/) |
+| [clickhouse_shuffle_random_rows](clickhouse_shuffle_random_rows/) | [SHUFFLE против ORDER BY rand(): как быстро выбрать случайные строки в ClickHouse](https://bigdataschool.ru/blog/news/clickhouse-shuffle-random-rows/) |
