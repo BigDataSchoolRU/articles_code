@@ -91,7 +91,8 @@ def shuffle_check(tpl, table=TABLE, n=1000):
     границы id в ответе и работает ли SHUFFLE как имя таблицы в списке колонок.
     """
     sql = tpl.format(t=table, n=n)
-    syntax = run("EXPLAIN SYNTAX " + sql).strip()
+    # TSVRaw: переводы строк в тексте запроса печатаются как есть, без экранирования
+    syntax = run("EXPLAIN SYNTAX " + sql + " FORMAT TSVRaw").strip()
     first = [r[0] for r in rows(f"SELECT id FROM ({sql})")]
     second = [r[0] for r in rows(f"SELECT id FROM ({sql})")]
     ids = sorted(int(x) for x in first)

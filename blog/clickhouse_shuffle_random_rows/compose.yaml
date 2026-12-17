@@ -1,5 +1,5 @@
 name: blog-clickhouse_shuffle_random_rows
-# Образ и тег взяты из брифа (линия 26.8, метка 26.8.62.8). Существование тега на Docker Hub не проверено до прогона.
+# Тег 26.8.62.8 проверен прогоном: образ скачался, сервер ответил этой версией.
 services:
   clickhouse:
     image: clickhouse/clickhouse-server:26.8.62.8

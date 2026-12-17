@@ -1,4 +1,4 @@
-# Версии: ClickHouse 26.8.62.8 (из брифа), requests==2.32.3. Скрипт написан для статьи, не из документации.
+# Версии: ClickHouse 26.8.62.8, requests==2.32.3. Скрипт написан для статьи, не из документации.
 # Сценарий: EXPLAIN для ORDER BY rand() LIMIT и проверка, что сервер делает со словом SHUFFLE в запросе.
 import sys
 
@@ -23,7 +23,7 @@ def main():
     fn = ch.rows("SELECT name FROM system.functions WHERE name ILIKE '%shuffle%' ORDER BY name")
     print("system.functions, имена с shuffle:", ", ".join(r[0] for r in fn) or "нет")
 
-    # Бриф не подтверждает, что SHUFFLE существует: проверяем наблюдением
+    # Заранее не известно, есть ли SHUFFLE на этом сервере: проверяем наблюдением
     tpl, log = ch.shuffle_probe()
     for cand, ok, err in log:
         print(f"кандидат: {cand.split(' FROM ')[1]} -> {'парсер принял' if ok else 'отклонён'}")
