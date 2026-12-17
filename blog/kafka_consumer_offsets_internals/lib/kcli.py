@@ -1,4 +1,4 @@
-# kafka_consumer_offsets_internals: помощник для демо. Python stdlib, CLI брокера apache/kafka 4.3.2 через docker compose exec. Реальный брокер, не модель.
+# kafka_consumer_offsets_internals: помощник для демо. Python stdlib, CLI брокера apache/kafka 4.3.2 через docker compose exec. Реальный брокер.
 import subprocess
 import sys
 import time
