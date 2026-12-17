@@ -1,4 +1,4 @@
-# Конфиг LiteLLM Proxy для образа main-v1.72.6-stable. Происхождение: составлен по документации docs.litellm.ai (proxy config, reliability), НЕ прогонялся; поведение mock_response и fallback подтвердит первый прогон.
+# Конфиг LiteLLM Proxy для образа main-v1.72.6-stable. Происхождение: проверено прогоном на стенде 2026-12-17.
 
 model_list:
   # Алиас chat: две модели (deployment) под одним именем.

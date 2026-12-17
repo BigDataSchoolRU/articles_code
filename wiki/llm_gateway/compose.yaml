@@ -1,4 +1,4 @@
-# LiteLLM Proxy, образ ghcr.io/berriai/litellm:main-v1.72.6-stable. Происхождение: составлено по документации docs.litellm.ai, НЕ прогонялось; тег образа не сверен с release notes (риск из брифа), проверить до первого запуска.
+# LiteLLM Proxy, образ ghcr.io/berriai/litellm:main-v1.72.6-stable. Происхождение: проверено прогоном на стенде 2026-12-17.
 name: wiki-llm_gateway
 
 services:
