@@ -5,8 +5,8 @@
   * offline: исторические значения на момент события (point-in-time join) для обучения;
   * online: последнее значение по ключу сущности для инференса.
 
-Сервисов нет: реестр и online store лежат в локальных файлах SQLite,
-offline store читает parquet-файл.
+Сервисов нет: реестр лежит в локальном файле registry.db (сериализованный protobuf),
+online store в файле SQLite, offline store читает parquet-файл.
 """
 import math
 import os
@@ -81,7 +81,7 @@ def main() -> int:
     parquet_path = DATA / "driver_stats.parquet"
     source_df.to_parquet(parquet_path, index=False)
 
-    # Конфигурация локального режима: реестр и online store в файлах SQLite
+    # Конфигурация локального режима: реестр в локальном файле (protobuf), online store в SQLite
     (REPO / "feature_store.yaml").write_text(
         "project: feature_store_demo\n"
         "provider: local\n"

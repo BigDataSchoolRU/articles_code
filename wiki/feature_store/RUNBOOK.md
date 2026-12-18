@@ -6,7 +6,7 @@
 
 - Linux или macOS, bash.
 - Python 3 с модулем `venv` и доступом к PyPI.
-- Docker не нужен: Feast работает в локальном режиме, реестр и online store лежат в файлах SQLite, offline store читает parquet.
+- Docker не нужен: Feast работает в локальном режиме, реестр лежит в локальном файле `registry.db` (сериализованный protobuf), online store в файле SQLite, offline store читает parquet.
 - Версия Feast закреплена в `requirements.txt`. Фактические версии Python, Feast и pandas скрипт печатает первой строкой вывода, ориентируйтесь на неё.
 
 Файлы в папке:
