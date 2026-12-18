@@ -1,4 +1,4 @@
-# Стенд: trinodb/trino:476, postgres:16.4, mysql:8.4.3. Происхождение: написан под прогон по брифу; теги с release notes не сверены, существование образов подтверждает только сам прогон.
+# Стенд: trinodb/trino:476, postgres:16.4, mysql:8.4.3. Происхождение: проверено прогоном на стенде 2026-12-18.
 name: wiki-data_virtualization
 
 services:
