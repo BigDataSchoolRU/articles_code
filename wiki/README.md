@@ -121,3 +121,4 @@
 - data_profiling | data profiling
 - llm_routing | LLM routing
 - knowledge_distillation | Дистилляция модели
+- columnar_storage | Колоночная база данных
