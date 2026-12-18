@@ -1,0 +1,30 @@
+# python:3.12.8-slim-bookworm, torch 2.5.1 (CPU-колесо), numpy 2.1.3, scikit-learn 1.5.2: тег и версии. Происхождение: проверено прогоном на стенде 2026-12-18.
+# Сборки образа и монтирования папок с хоста нет: готовый образ python, библиотеки ставятся через pip при старте контейнера,
+# файл демо копируется в контейнер командой docker compose cp после старта.
+name: wiki-knowledge_distillation
+
+services:
+  demo:
+    image: python:3.12.8-slim-bookworm
+    # При старте ставим библиотеки, кладём маркер готовности и остаёмся жить;
+    # демо запускается через docker compose exec
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+        && pip install --no-cache-dir numpy==2.1.3 scikit-learn==1.5.2
+        && touch /tmp/ready
+        && exec sleep infinity
+    init: true
+    mem_limit: 4g
+    # Каталога /demo в образе нет, Docker создаёт его при старте контейнера
+    working_dir: /demo
+    # Healthy только после того, как pip отработал целиком и обе библиотеки импортируются.
+    # Запас по времени большой: колесо torch качается при каждом новом контейнере.
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready && python -c 'import torch, sklearn'"]
+      interval: 10s
+      timeout: 30s
+      retries: 90
+      start_period: 60s
