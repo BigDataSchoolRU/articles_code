@@ -58,7 +58,7 @@ docker compose -p wiki-llm_routing down -v
 
 ## Если не так
 
-- **`no space left on device` при pull.** Не хватает места в хранилище Docker. `docker system df` показывает, что занимает диск. Освободите место: `docker image prune -f` убирает dangling-образы, `docker system prune -af` убирает все неиспользуемые образы и остановленные контейнеры (затронет и ваши образы, которые сейчас не запущены), `docker builder prune -af` чистит кэш сборки. Затем повторите шаг 1.
+- **`no space left on device` при pull.** Не хватает места в хранилище Docker. `docker system df` показывает, что занимает диск. Освободите место точечно: `docker compose -p wiki-llm_routing down -v` убирает остатки прошлого запуска этого примера, `docker image rm <образ>:<тег>` удаляет по имени образ, который вы скачивали сами и который больше не нужен (например, старый тег `ghcr.io/berriai/litellm`). Общие команды `docker system prune`, `docker image prune` и `docker builder prune` не используйте: на общем хосте они удаляют образы и кэш чужих проектов. Затем повторите шаг 1.
 - **pull access denied или manifest unknown.** Тег образа не найден. Выберите существующий тег на https://github.com/BerriAI/litellm/pkgs/container/litellm и замените его в `compose.yaml`.
 - **Контейнер не становится healthy.** Посмотрите `docker compose -p wiki-llm_routing logs litellm`. Часто виноват синтаксис `litellm_config.yaml`.
 - **Во втором вызове ответил strong или пришла ошибка 500.** Ваша версия может не поддерживать `mock_testing_fallbacks` или не принимать `mock_response` без ключа. Сверьтесь с документацией proxy/reliability для вашей версии.
