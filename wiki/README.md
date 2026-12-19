@@ -124,3 +124,5 @@
 - columnar_storage | Колоночная база данных
 - prompt_management | Управление промптами
 - pitr | Восстановление на момент времени
+- continuous_training | Непрерывное обучение моделей
+- ml_pipeline | ML пайплайн

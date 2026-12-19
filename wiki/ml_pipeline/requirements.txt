@@ -1,0 +1,2 @@
+# Пин версий для демо ml_pipeline: scikit-learn 1.5.2 (по PyPI. Фактические версии пишет selfcheck.sh в run_output.txt. Происхождение: проверено прогоном на стенде 2026-12-19.
+scikit-learn==1.5.2
