@@ -123,3 +123,4 @@
 - knowledge_distillation | Дистилляция модели
 - columnar_storage | Колоночная база данных
 - prompt_management | Управление промптами
+- pitr | Восстановление на момент времени
