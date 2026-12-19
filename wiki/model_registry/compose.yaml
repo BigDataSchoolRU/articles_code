@@ -1,0 +1,56 @@
+# Стенд model_registry: ghcr.io/mlflow/mlflow:v2.22.0 и postgres:16.4. Происхождение: проверено прогоном на стенде 2026-12-19.
+# Запуск: docker compose -p wiki-model_registry up -d --wait
+# PostgreSQL работает в режиме trust и наружу не публикуется: в него ходит только сервер MLflow по внутренней сети compose.
+# Это допустимо только для локального демо. Секретов в файле нет.
+name: wiki-model_registry
+
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_DB: mlflow
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow -d mlflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.22.0
+    mem_limit: 1g
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # В официальном образе нет драйвера PostgreSQL, поэтому ставим psycopg2-binary при старте.
+    # Backend store (метаданные run, моделей, версий и алиасов) хранится в PostgreSQL.
+    # Артефакты (файлы моделей) лежат в локальном каталоге /mlartifacts. Клиент
+    # загружает и скачивает их через сам сервер по схеме mlflow-artifacts:/ (--serve-artifacts).
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        pip install --no-cache-dir --quiet psycopg2-binary==2.9.10 &&
+        exec mlflow server
+        --host 0.0.0.0 --port 5000 --workers 2
+        --backend-store-uri postgresql://mlflow@postgres:5432/mlflow
+        --serve-artifacts
+        --artifacts-destination /mlartifacts
+        --default-artifact-root mlflow-artifacts:/
+    volumes:
+      - mlflow_artifacts:/mlartifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 120s
+
+volumes:
+  pg_data:
+  mlflow_artifacts:

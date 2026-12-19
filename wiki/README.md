@@ -127,3 +127,4 @@
 - continuous_training | Непрерывное обучение моделей
 - ml_pipeline | ML пайплайн
 - mpp | MPP архитектура
+- model_registry | Model Registry
