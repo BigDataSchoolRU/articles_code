@@ -4,7 +4,7 @@
 
 - Linux или macOS, Python 3.12, доступ в интернет для pip (режим VIRTUALENV ставит dbt в отдельный venv).
 - Docker не нужен: SQLite для метаданных Airflow, DuckDB для данных.
-- Переменные выставлять не обязательно: демо задают `AIRFLOW_HOME`, `AIRFLOW__CORE__DAGS_FOLDER`, `DBT_PROJECT_DIR`, `DBT_BIN`, `DUCKDB_PATH` сами. Телеметрия выключена через `DO_NOT_TRACK` и `SCARF_NO_ANALYTICS`.
+- Переменные выставлять не обязательно: демо задают `AIRFLOW_HOME`, `AIRFLOW__CORE__DAGS_FOLDER`, `DBT_PROJECT_DIR`, `DBT_BIN`, `DUCKDB_PATH`, `COSMOS_VENV_DIR`, `DBT_CORE_PIN`, `DBT_DUCKDB_PIN`, `AIRFLOW__COSMOS__CACHE_DIR` сами. Телеметрия выключена через `DO_NOT_TRACK` и `SCARF_NO_ANALYTICS`.
 - Версии в `requirements.txt` закреплены точно. Если pip не может собрать набор вместе, смотрите раздел «если не так».
 
 ## Шаг 1. Установка

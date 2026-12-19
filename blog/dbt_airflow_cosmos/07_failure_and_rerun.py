@@ -16,9 +16,19 @@ finally:
 print(f"прогон со сломанной stg_orders: rc={rc}, {secs:.1f} с")
 if rc == 0:
     fail("ожидалось падение, но прогон прошёл")
-hits = [l.strip()[:300] for l in out.splitlines() if re.search(r"error|failed|upstream_failed", l, re.I)]
-for l in hits[:12]:
+# строки JSON из dbt ls содержат слово error в описании нод, их пропускаем
+pattern = r"(Database|Compilation|Parser|Runtime) Error|syntax error|ERROR creating|upstream_failed|Done\. PASS="
+hits = []
+for line in out.splitlines():
+    s = line.strip()
+    if s.startswith("{") or not re.search(pattern, s):
+        continue
+    if s[:200] not in hits:
+        hits.append(s[:200])
+for l in hits[:8]:
     print(f"  {l}")
+if not hits:
+    print("  строк ошибки dbt в выводе нет")
 print("падение наблюдено, модель восстановлена")
 
 # перезапуск на уровне модели: одна задача, остальные не трогаем
