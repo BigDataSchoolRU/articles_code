@@ -1,0 +1,55 @@
+# Trino 476 (образ trinodb/trino:476). Фактическую версию фиксирует прогон в выводе sql/01_nodes.sql. Healthcheck переопределён после прогона: дефолтный из образа объявлял координатор unhealthy до конца загрузки плагинов. Происхождение: проверено прогоном на стенде 2026-12-19.
+# Стенд MPP: один координатор и два воркера. Координатор только планирует запрос, фрагменты исполняются на воркерах.
+name: wiki-mpp
+
+services:
+  coordinator:
+    image: trinodb/trino:476
+    # 3 ГБ на узел: по памяти автора, JVM в образе берёт под heap ~80% лимита контейнера (не сверено), запас нужен вне heap
+    mem_limit: 3g
+    ports:
+      # Порт координатора открыт только на локальном интерфейсе
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # Свой конфиг: coordinator=true и запрет ставить фрагменты на координатор
+      - ./etc/coordinator.properties:/etc/trino/config.properties:ro
+      # Демо-запросы, их запускает CLI trino внутри контейнера
+      - ./sql:/demo:ro
+    # Тот же скрипт проверки, что в образе (/v1/info, поле starting=false),
+    # но с длинным стартовым периодом: на медленной машине загрузка плагинов идёт дольше минуты
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 10s
+      timeout: 5s
+      start_period: 240s
+      retries: 30
+
+  worker1:
+    image: trinodb/trino:476
+    mem_limit: 3g
+    volumes:
+      - ./etc/worker.properties:/etc/trino/config.properties:ro
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 10s
+      timeout: 5s
+      start_period: 240s
+      retries: 30
+    depends_on:
+      coordinator:
+        condition: service_healthy
+
+  worker2:
+    image: trinodb/trino:476
+    mem_limit: 3g
+    volumes:
+      - ./etc/worker.properties:/etc/trino/config.properties:ro
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 10s
+      timeout: 5s
+      start_period: 240s
+      retries: 30
+    depends_on:
+      coordinator:
+        condition: service_healthy
