@@ -17,7 +17,7 @@ df -h "$(docker info -f '{{.DockerRootDir}}')"
 docker system df
 ```
 
-Вывод: в колонке `Avail` не меньше 5 ГБ. Если места мало, уберите неиспользуемое: `docker image prune -f` и `docker builder prune -f`. Шаг прошёл, если места хватает.
+Вывод: в колонке `Avail` не меньше 5 ГБ. Если места мало, посмотрите по `docker system df -v`, что его занимает, и удалите только своё: остатки прошлого запуска этого примера (`docker compose -p wiki-hive_wiki down -v`) и образы, которые вы скачивали сами и которые больше не нужны, по имени, например `docker image rm apache/hive:4.0.1`. Общие команды `docker system prune`, `docker image prune` и `docker builder prune` здесь не подходят: на общем хосте они удаляют образы и кэш чужих проектов. Шаг прошёл, если места хватает.
 
 ## Шаг 1. Поднимаем HiveServer2
 
@@ -58,7 +58,7 @@ docker compose -p wiki-hive_wiki down -v
 
 ## Если не так
 
-- **`no space left on device` при загрузке образа.** Не хватает места в каталоге данных Docker. Проверьте `df -h` и `docker system df`, освободите место (`docker image prune -f`, `docker builder prune -f`) и повторите шаг 1.
+- **`no space left on device` при загрузке образа.** Не хватает места в каталоге данных Docker. Проверьте `df -h` и `docker system df`, освободите место точечно, как в шаге 0: `docker compose -p wiki-hive_wiki down -v` и удаление своих ненужных образов по имени (`docker image rm <образ>:<тег>`), без `docker system prune` и `docker image prune`. Затем повторите шаг 1.
 - **`up --wait` висит или контейнер unhealthy.** Посмотрите `docker compose -p wiki-hive_wiki logs hive`. Чаще всего HiveServer2 ещё не успел стартовать: подождите и повторите. Проверьте, что порты 10000 и 10002 свободны.
 - **Не тянется образ.** Проверьте, что тег `apache/hive:4.0.1` существует на Docker Hub и есть доступ к сети.
 - **`INSERT` падает при запуске задачи.** Встроенный стенд без YARN и Tez-кластера зависит от движка выполнения по умолчанию. Посмотрите значение `hive.execution.engine` в начале вывода и логи контейнера. Образ рассчитан на локальный режим, но в вашей версии настройки могут отличаться.
