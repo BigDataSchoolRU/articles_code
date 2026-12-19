@@ -1,0 +1,6 @@
+# Пины для статьи dbt_airflow_cosmos. Версии сверены с PyPI 19.12.2026: последние стабильные релизы Airflow 3.x, Cosmos и линии dbt-core 1.12.
+apache-airflow==3.4.1
+astronomer-cosmos==1.16.1
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+duckdb==2.0.1

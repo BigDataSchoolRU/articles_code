@@ -23,3 +23,4 @@
 | [serverless_ai_agent](serverless_ai_agent/) | [Serverless ИИ-агент на LangGraph: как вынести состояние из процесса и запустить агента как функцию](https://bigdataschool.ru/blog/news/serverless-ai-agent/) |
 | [clickhouse_shuffle_random_rows](clickhouse_shuffle_random_rows/) | [SHUFFLE против ORDER BY rand(): как быстро выбрать случайные строки в ClickHouse](https://bigdataschool.ru/blog/news/clickhouse-shuffle-random-rows/) |
 | [kafka_consumer_offsets_internals](kafka_consumer_offsets_internals/) | [Куда Kafka пишет прогресс консьюмера и как его сбросить](https://bigdataschool.ru/blog/news/kafka-consumer-offsets-internals/) |
+| [dbt_airflow_cosmos](dbt_airflow_cosmos/) | [dbt-проект как DAG Airflow через Cosmos](https://bigdataschool.ru/blog/news/dbt-airflow-cosmos/) |
