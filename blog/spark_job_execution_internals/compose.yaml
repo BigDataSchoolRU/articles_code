@@ -1,4 +1,4 @@
-# apache/spark:4.2.1 из брифа; тег на стенде проверяется командой docker compose up
+# apache/spark:4.2.1; тег на стенде проверяется командой docker compose up
 name: blog-spark_job_execution_internals
 services:
   spark:
