@@ -1,0 +1,20 @@
+# ClickHouse 25.8, образ clickhouse/clickhouse-server:25.8. Происхождение: проверено прогоном на стенде 2026-12-20.
+name: wiki-one_big_table
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    mem_limit: 4g
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    # Порты наружу не публикуются: демо ходит в сервер через docker compose exec.
+    # Если порт нужен, публикуйте его только на 127.0.0.1 и задайте пароль
+    # пользователю default через переменную окружения, не литералом в файле.
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
