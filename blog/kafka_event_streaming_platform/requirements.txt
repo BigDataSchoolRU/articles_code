@@ -1,0 +1,3 @@
+# Пины пакетов статьи kafka_event_streaming_platform; Python-клиент и проверка JSON Schema
+confluent-kafka==2.11.1
+jsonschema==4.25.1
