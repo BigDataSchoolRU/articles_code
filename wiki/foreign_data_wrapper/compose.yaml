@@ -1,0 +1,46 @@
+# pin: postgres:18.1 (официальный образ Docker Hub), Docker Compose v2. Происхождение: проверено прогоном на стенде 2026-12-19.
+# Два независимых PostgreSQL: local (где создаём foreign tables) и remote (где лежат данные).
+# Аутентификация trust, чтобы в стенде не было ни одного пароля; порты опубликованы только на 127.0.0.1.
+name: wiki-foreign_data_wrapper
+
+services:
+  remote:
+    image: postgres:18.1
+    mem_limit: 1g
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: shop
+    # Init-скрипт монтируется в /seed, а не прямо в /docker-entrypoint-initdb.d:
+    # init-скрипты выполняются от пользователя postgres и не читают файл с правами хоста 600.
+    # Пока контейнер работает от root, копируем файл с правами 0644 и запускаем штатный entrypoint.
+    # log_statement=all: в логе remote видно каждый SQL, который присылает postgres_fdw.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - install -m 0644 /seed/remote_init.sql /docker-entrypoint-initdb.d/01_remote_init.sql && exec docker-entrypoint.sh postgres -c log_statement=all
+    volumes:
+      - ./remote_init.sql:/seed/remote_init.sql:ro
+    ports:
+      - "127.0.0.1:55433:5432"
+    healthcheck:
+      # проверка по TCP: временный сервер initdb слушает только сокет, поэтому healthy наступит после загрузки данных
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  local:
+    image: postgres:18.1
+    mem_limit: 1g
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:55432:5432"
+    depends_on:
+      remote:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 40

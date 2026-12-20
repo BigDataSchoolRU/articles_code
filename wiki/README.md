@@ -128,3 +128,4 @@
 - ml_pipeline | ML пайплайн
 - mpp | MPP архитектура
 - model_registry | Model Registry
+- foreign_data_wrapper | FDW PostgreSQL
