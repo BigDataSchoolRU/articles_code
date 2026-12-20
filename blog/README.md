@@ -24,3 +24,4 @@
 | [clickhouse_shuffle_random_rows](clickhouse_shuffle_random_rows/) | [SHUFFLE против ORDER BY rand(): как быстро выбрать случайные строки в ClickHouse](https://bigdataschool.ru/blog/news/clickhouse-shuffle-random-rows/) |
 | [kafka_consumer_offsets_internals](kafka_consumer_offsets_internals/) | [Куда Kafka пишет прогресс консьюмера и как его сбросить](https://bigdataschool.ru/blog/news/kafka-consumer-offsets-internals/) |
 | [dbt_airflow_cosmos](dbt_airflow_cosmos/) | [dbt-проект как DAG Airflow через Cosmos](https://bigdataschool.ru/blog/news/dbt-airflow-cosmos/) |
+| [spark_job_execution_internals](spark_job_execution_internals/) | [Что происходит с заданием Spark после action. Планы, стадии, shuffle, AQE и задачи в журнале событий](https://bigdataschool.ru/blog/news/spark-job-execution-internals/) |
