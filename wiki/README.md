@@ -129,3 +129,4 @@
 - mpp | MPP архитектура
 - model_registry | Model Registry
 - foreign_data_wrapper | FDW PostgreSQL
+- experiment_tracking | Experiment tracking

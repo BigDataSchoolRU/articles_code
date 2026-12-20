@@ -1,0 +1,56 @@
+# MLflow 3.1.0 (официальный образ ghcr.io/mlflow/mlflow:v3.1.0) + PostgreSQL 16.4 · теги по памяти. Psycopg2 ставится при старте контейнера, т.к. build стенда запрещён. Происхождение: проверено прогоном на стенде 2026-12-20.
+name: wiki-experiment_tracking
+
+services:
+  postgres:
+    image: postgres:16.4
+    mem_limit: 1g
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_DB: mlflow
+      # Стенд локальный, порт наружу не публикуется: вход без пароля внутри сети compose,
+      # чтобы в файлах не было литерала пароля
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow -d mlflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+    mem_limit: 1g
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Драйвер PostgreSQL ставится при старте: без psycopg2 mlflow server не откроет postgresql:// URI.
+    # Метаданные (эксперименты, прогоны, параметры, метрики, теги) идут в PostgreSQL,
+    # файлы (модели, json, картинки) сервер принимает по HTTP и кладёт в том /mlartifacts
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir -q psycopg2-binary==2.9.10 &&
+        exec mlflow server
+        --host 0.0.0.0
+        --port 5000
+        --workers 2
+        --backend-store-uri postgresql://mlflow@postgres:5432/mlflow
+        --serve-artifacts
+        --artifacts-destination /mlartifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlartifacts:/mlartifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health').status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+volumes:
+  pgdata:
+  mlartifacts:
