@@ -1,0 +1,16 @@
+# Docker Compose v2, образ python:3.13.9-slim-trixie (Debian 13): openssl 3.5.x уже есть в образе как зависимость ca-certificates, сеть при старте не нужна. Не прогнан.
+name: blog-post_quantum_cryptography_basics
+services:
+  pq:
+    image: python:3.13.9-slim-trixie
+    init: true
+    mem_limit: 1g
+    environment:
+      NO_COLOR: "1"
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "openssl", "version"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 2s
