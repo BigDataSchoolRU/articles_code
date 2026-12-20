@@ -1,0 +1,7 @@
+# Пин версий стенда DPO (python 3.11.9 из образа compose.yaml). Происхождение: проверено прогоном на стенде 2026-12-20.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+transformers==4.46.3
+trl==0.12.2
+datasets==3.1.0
+accelerate==1.1.1

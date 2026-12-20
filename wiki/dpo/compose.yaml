@@ -1,0 +1,28 @@
+# Пин: образ python:3.11.9-slim-bookworm, библиотеки из requirements.txt. Происхождение: проверено прогоном на стенде 2026-12-20.
+name: wiki-dpo
+
+services:
+  demo:
+    image: python:3.11.9-slim-bookworm
+    mem_limit: 8g
+    working_dir: /work
+    # Томов и bind-монтирования нет: файлы демо копируются в /work командой docker compose cp.
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_ROOT_USER_ACTION: "ignore"
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      HF_HOME: /tmp/hf
+    # Контейнер просто ждёт команд: копирование файлов, установка библиотек и запуск демо
+    # идут снаружи через docker compose cp и docker compose exec.
+    # Портов наружу нет: обучение идёт внутри контейнера на CPU.
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -d /work && /usr/local/bin/python -c 'import sys'"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
