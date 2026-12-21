@@ -30,7 +30,7 @@ python3.12 -m venv .venv
 .venv/bin/python 02_dbt_build_plain.py
 ```
 
-В выводе: версия dbt, итог `dbt build`, число строк в `customers` и `orders`, размер `data/jaffle.duckdb`, строка `manifest.json найден`. Шаг прошёл при коде 0.
+В выводе: итог `dbt build`, число строк в `customers` и `orders`, размер `data/jaffle.duckdb`, строка `manifest.json найден`. Шаг прошёл при коде 0.
 
 ## Шаг 4. Airflow и число задач
 
@@ -62,7 +62,7 @@ python3.12 -m venv .venv
 .venv/bin/python 06_run_bashoperator_compare.py
 ```
 
-В выводе: таблица DAG, число задач и секунды.
+В выводе: таблица DAG, число задач и секунды. Строка `примечание` под таблицей это предположение о причине разницы, отдельно её не замеряли.
 
 ## Шаг 8. Упавшая модель и перезапуск
 
