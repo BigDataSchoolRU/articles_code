@@ -63,6 +63,9 @@ def make_env() -> dict:
         "DO_NOT_TRACK": "1",
         "SCARF_NO_ANALYTICS": "true",
         "DBT_SEND_ANONYMOUS_USAGE_STATS": "false",
+        # вывод dbt без цветовых ANSI-кодов: лог читают как текст
+        "DBT_USE_COLORS": "false",
+        "NO_COLOR": "1",
         "PATH": f"{BIN}{os.pathsep}{SHIM}{os.pathsep}{os.environ.get('PATH', '')}",
     })
     return env
