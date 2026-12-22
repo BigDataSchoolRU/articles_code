@@ -32,3 +32,4 @@
 | [post_quantum_key_rotation](post_quantum_key_rotation/) | [Постквантовая криптография на практике, что менять в почте, кошельках, SSH и PGP уже сейчас](https://bigdataschool.ru/blog/news/post-quantum-key-rotation/) |
 | [llm_eval_harness_python](llm_eval_harness_python/) | [Как собрать eval harness для LLM на Python и поймать регресс промпта](https://bigdataschool.ru/blog/news/llm-eval-harness-python/) |
 | [kafka_producer_partitioning](kafka_producer_partitioning/) | [Как продюсер Kafka решает, в какую партицию писать запись](https://bigdataschool.ru/blog/news/kafka-producer-partitioning/) |
+| [kafka_spark_cassandra_streaming](kafka_spark_cassandra_streaming/) | [Потоковая аналитика на Kafka, Spark и Cassandra: от пакетного разбора транспорта к настоящему стриму](https://bigdataschool.ru/blog/news/kafka-spark-cassandra-streaming/) |
