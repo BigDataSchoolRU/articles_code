@@ -1,0 +1,19 @@
+# Стенд статьи agent_tool_call_cache: python:3.12.8-slim + langgraph==1.2.19 (по брифу), собственная конфигурация автора
+name: blog-agent_tool_call_cache
+services:
+  runner:
+    image: python:3.12.8-slim
+    mem_limit: 2g
+    working_dir: /tmp
+    environment:
+      NO_COLOR: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    # Без bind-mount: версия пакета указана прямо в команде. Контейнер остаётся живым; готовность видна по файлу /tmp/ready
+    command: >
+      sh -c "pip install --no-cache-dir langgraph==1.2.19 && touch /tmp/ready && sleep infinity"
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 10s
