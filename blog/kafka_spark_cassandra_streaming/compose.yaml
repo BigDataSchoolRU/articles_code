@@ -1,4 +1,4 @@
-# Docker Compose v2; образы apache/kafka:4.3.2, apache/spark:4.2.1, cassandra:5.0 (теги из брифа); конфиг написан по документации образов, не взят из репозитория вендора
+# Docker Compose v2; образы apache/kafka:4.3.2, apache/spark:4.2.1, cassandra:5.0; конфиг написан по документации образов, не взят из репозитория вендора
 name: blog-kafka_spark_cassandra_streaming
 
 services:

@@ -91,6 +91,6 @@ docker compose down -v
 - `docker compose up --wait` долго ждёт cassandra: подождите ещё минуту и проверьте `docker compose logs cassandra`. Нехватка памяти на хосте убивает контейнер.
 - Шаг 3 пишет, что нет python3 в образе spark: образ `apache/spark:4.2.1` без Python не запускает PySpark-задание. Нужен образ того же Spark с Python.
 - Шаг 6 падает на этапе `--packages` с `unresolved dependency`: нет доступа к Maven Central из контейнера.
-- Шаг 6 падает с `NoSuchMethodError` или `ClassNotFoundException` из `com.datastax`: версия spark-cassandra-connector 3.5.1 собрана под Spark 3.5 и не совместима со Spark 4.2.1. Запись в Cassandra нужно вести другим путём.
+- Шаг 6 падает с `NoSuchMethodError` или `ClassNotFoundException` из `com.datastax`: коннектор spark-cassandra-connector не подошёл к версии Spark. На стенде связка 3.5.1 со Spark 4.2.1 отработала, но документацией коннектора она не подтверждена. При другой версии Spark подберите коннектор под неё.
 - Шаг 5 пишет, что брокер недоступен: проверьте, что порт 127.0.0.1:9092 не занят другим процессом.
 - Шаги 6 или 8 сообщают о несовпадении числа строк после дедупликации: топик содержит данные прошлого прогона. Запустите `docker compose down -v` и повторите с шага 2.
