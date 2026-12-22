@@ -1,4 +1,4 @@
-# Python 3.13, stdlib. Помощник: запуск скриптов и команд в контейнере стенда через docker compose exec; если docker недоступен, запасной путь через локальный openssl. Написан по брифу, не прогнан.
+# Python 3.12.3 на хосте стенда, stdlib. Помощник: запуск скриптов и команд в контейнере стенда через docker compose exec; если docker недоступен, запасной путь через локальный openssl.
 import subprocess
 import sys
 import time

@@ -1,4 +1,4 @@
-# Python 3.13 в контейнере, stdlib. Проверка версии OpenSSL и наличия PQC-алгоритмов. Написан по брифу, не прогнан.
+# Python из образа python:3.13.9-slim-trixie в контейнере, stdlib. Проверка версии OpenSSL и наличия PQC-алгоритмов.
 out = txt(["openssl", "version"]).strip()
 print(out)
 m = re.search(r"OpenSSL (\d+)\.(\d+)\.(\d+)", out)

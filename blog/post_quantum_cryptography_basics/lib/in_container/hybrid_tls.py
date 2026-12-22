@@ -1,4 +1,4 @@
-# Python 3.13 в контейнере, stdlib + openssl 3.5 s_server/s_client. Локальные TLS 1.3 рукопожатия с разными группами. Не прогнан.
+# Python из образа python:3.13.9-slim-trixie в контейнере, stdlib + openssl 3.5 s_server/s_client. Локальные TLS 1.3 рукопожатия с разными группами.
 import socket
 
 d = tempfile.mkdtemp()
