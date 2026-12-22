@@ -1,0 +1,17 @@
+# Пин: образ python:3.13.9-slim-trixie (Debian 13, OpenSSL 3.5.4 из образа); Compose v2. Происхождение: проверено прогоном на стенде 2026-12-22.
+name: wiki-ml_kem
+
+services:
+  kem:
+    image: python:3.13.9-slim-trixie
+    mem_limit: 512m
+    init: true
+    environment:
+      NO_COLOR: "1"
+    # Контейнер только держит OpenSSL; сеть при старте не нужна, порты не публикуются
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "openssl", "version"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
