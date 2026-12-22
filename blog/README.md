@@ -30,3 +30,4 @@
 | [post_quantum_device_check](post_quantum_device_check/) | [Как проверить постквантовую защиту iPhone, Android, Mac, ПК и Wi-Fi](https://bigdataschool.ru/blog/news/post-quantum-device-check/) |
 | [duckdb_vs_spark_sql_tpch](duckdb_vs_spark_sql_tpch/) | [DuckDB и Spark SQL на TPC-H SF 1: свой замер и места, где Spark ещё нужен](https://bigdataschool.ru/blog/news/duckdb-vs-spark-sql-tpch/) |
 | [post_quantum_key_rotation](post_quantum_key_rotation/) | [Постквантовая криптография на практике, что менять в почте, кошельках, SSH и PGP уже сейчас](https://bigdataschool.ru/blog/news/post-quantum-key-rotation/) |
+| [llm_eval_harness_python](llm_eval_harness_python/) | [Как собрать eval harness для LLM на Python и поймать регресс промпта](https://bigdataschool.ru/blog/news/llm-eval-harness-python/) |

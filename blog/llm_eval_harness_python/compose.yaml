@@ -1,0 +1,18 @@
+# Ollama 0.40.22 (образ ollama/ollama:0.40.22); стенд статьи llm_eval_harness_python. Раннер Python запускается из venv на хосте, отдельный сервис не нужен.
+name: blog-llm_eval_harness_python
+services:
+  ollama:
+    image: ollama/ollama:0.40.22
+    mem_limit: 6g
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+volumes:
+  ollama_models: {}

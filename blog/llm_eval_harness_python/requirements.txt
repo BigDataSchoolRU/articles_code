@@ -1,0 +1,2 @@
+# Python 3.12; пакеты статьи llm_eval_harness_python, версии зафиксированы
+pydantic==2.12.5
