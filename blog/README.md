@@ -33,3 +33,4 @@
 | [llm_eval_harness_python](llm_eval_harness_python/) | [Как собрать eval harness для LLM на Python и поймать регресс промпта](https://bigdataschool.ru/blog/news/llm-eval-harness-python/) |
 | [kafka_producer_partitioning](kafka_producer_partitioning/) | [Как продюсер Kafka решает, в какую партицию писать запись](https://bigdataschool.ru/blog/news/kafka-producer-partitioning/) |
 | [kafka_spark_cassandra_streaming](kafka_spark_cassandra_streaming/) | [Потоковая аналитика на Kafka, Spark и Cassandra: от пакетного разбора транспорта к настоящему стриму](https://bigdataschool.ru/blog/news/kafka-spark-cassandra-streaming/) |
+| [agent_harness_silent_bugs](agent_harness_silent_bugs/) | [Ошибки обвязки ИИ-агента, которые не видны в логах, и как их ловить тестами с fake-моделью LangChain](https://bigdataschool.ru/blog/news/agent-harness-silent-bugs/) |
