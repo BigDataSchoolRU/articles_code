@@ -1,0 +1,1 @@
+# Kafka 4.3.2 в Docker, демо на stdlib Python 3 и штатных CLI Kafka внутри контейнера: сторонних пакетов Python нет
