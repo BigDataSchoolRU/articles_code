@@ -16,8 +16,14 @@ jobs:
           python-version: "3.12"
       - name: selfcheck (структура, py_compile)
         run: ops/selfcheck.sh
+      # Часть демо начинается с комментария о версиях, а не с shebang, и запускается как `bash файл.sh`:
+      # для них оболочка задаётся явно, проверяются все скрипты.
       - name: shellcheck
-        run: shellcheck -S error $(git ls-files '*.sh' '.githooks/*')
+        run: |
+          files=$(git ls-files '*.sh' '.githooks/*')
+          bare=$(awk 'FNR == 1 && !/^#!/ { print FILENAME }' $files)
+          shellcheck -S error $(awk 'FNR == 1 && /^#!/ { print FILENAME }' $files)
+          [ -z "$bare" ] || shellcheck -S error -s bash $bare
       # gitleaks-action для репо организации требует платную лицензию — ставим бинарник.
       - name: gitleaks
         run: |
