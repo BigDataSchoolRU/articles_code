@@ -1,0 +1,101 @@
+# Пин: alpine:3.25.1, пакеты из apk (main и community) Alpine 3.25; точные версии печатают демо.
+# Происхождение: стенд статьи, три контейнера в одной сети: sshd, client, web (nginx).
+name: blog-post_quantum_key_rotation
+
+services:
+  sshd:
+    image: alpine:3.25.1
+    mem_limit: 512m
+    environment:
+      NO_COLOR: "1"
+    volumes:
+      - keys:/keys:ro
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        apk add --no-cache openssh
+        adduser -D tester
+        # случайный пароль нужен только чтобы учётная запись не была заблокирована; вход по паролю выключен
+        echo "tester:$$(head -c 48 /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 24)" | chpasswd
+        ssh-keygen -A
+        mkdir -p /run/sshd
+        cat > /etc/ssh/sshd_config <<'EOF'
+        Port 22
+        PasswordAuthentication no
+        KbdInteractiveAuthentication no
+        PubkeyAuthentication yes
+        AuthorizedKeysFile /keys/authorized_keys
+        StrictModes no
+        EOF
+        /usr/sbin/sshd -e
+        touch /tmp/ready
+        tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+
+  client:
+    image: alpine:3.25.1
+    mem_limit: 512m
+    environment:
+      NO_COLOR: "1"
+    volumes:
+      - keys:/keys
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        apk add --no-cache openssh age gnupg openssl
+        ssh-keygen -q -t ed25519 -N "" -f /keys/id_ed25519
+        cp /keys/id_ed25519.pub /keys/authorized_keys
+        chmod 644 /keys/authorized_keys
+        touch /tmp/ready
+        tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+
+  web:
+    image: alpine:3.25.1
+    mem_limit: 512m
+    environment:
+      NO_COLOR: "1"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        apk add --no-cache nginx openssl
+        openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 1 -subj /CN=web -keyout /etc/nginx/tls.key -out /etc/nginx/tls.crt
+        mkdir -p /run/nginx
+        cat > /etc/nginx/nginx.conf <<'EOF'
+        events {}
+        http {
+          server {
+            listen 8443 ssl;
+            ssl_certificate /etc/nginx/tls.crt;
+            ssl_certificate_key /etc/nginx/tls.key;
+            ssl_protocols TLSv1.3;
+            ssl_ecdh_curve X25519MLKEM768:X25519;
+            location / { return 200 "ok\n"; }
+          }
+        }
+        EOF
+        nginx
+        touch /tmp/ready
+        tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+
+volumes:
+  keys: {}
