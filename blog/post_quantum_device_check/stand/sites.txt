@@ -1,0 +1,22 @@
+# sites.txt: 21 сайт, по одному рукопожатию на каждый; список составлен автором статьи, поиск, почта, банки, госуслуги, маркетплейсы, соцсети
+ya.ru
+www.yandex.ru
+mail.ru
+vk.com
+ok.ru
+rutube.ru
+www.gosuslugi.ru
+www.sberbank.ru
+www.tbank.ru
+www.vtb.ru
+www.ozon.ru
+www.wildberries.ru
+www.avito.ru
+www.google.com
+www.cloudflare.com
+github.com
+www.wikipedia.org
+www.apple.com
+www.microsoft.com
+web.telegram.org
+signal.org

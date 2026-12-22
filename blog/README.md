@@ -27,3 +27,4 @@
 | [spark_job_execution_internals](spark_job_execution_internals/) | [Что происходит с заданием Spark после action. Планы, стадии, shuffle, AQE и задачи в журнале событий](https://bigdataschool.ru/blog/news/spark-job-execution-internals/) |
 | [kafka_event_streaming_platform](kafka_event_streaming_platform/) | [От одного брокера к рабочей платформе событий на Kafka 4.x KRaft](https://bigdataschool.ru/blog/news/kafka-event-streaming-platform/) |
 | [post_quantum_cryptography_basics](post_quantum_cryptography_basics/) | [Постквантовое шифрование простыми словами, ключи, протоколы и подписи](https://bigdataschool.ru/blog/news/post-quantum-cryptography-basics/) |
+| [post_quantum_device_check](post_quantum_device_check/) | [Как проверить постквантовую защиту iPhone, Android, Mac, ПК и Wi-Fi](https://bigdataschool.ru/blog/news/post-quantum-device-check/) |
