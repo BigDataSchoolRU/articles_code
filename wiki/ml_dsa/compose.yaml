@@ -1,0 +1,17 @@
+# compose.yaml: пин образа python:3.13.9-slim-trixie (Debian 13, OpenSSL 3.5.4 в образе). Происхождение: бриф стадии 1; версию OpenSSL печатает первый шаг демо.
+name: wiki-ml_dsa
+
+services:
+  openssl:
+    image: python:3.13.9-slim-trixie
+    mem_limit: 512m
+    init: true
+    environment:
+      NO_COLOR: "1"
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "openssl", "version"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 2s
