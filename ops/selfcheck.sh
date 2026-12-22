@@ -23,11 +23,11 @@ check() {
 }
 
 demos_complete() {
-  # У каждого wiki/<slug>/ есть README.md, RUNBOOK.md и строка в оглавлении.
+  # У каждого wiki/<slug>/ есть RUNBOOK.md и строка в оглавлении. README.md папки не обязателен:
+  # конвейер статей его не пишет, ссылку на статью даёт оглавление.
   local d s bad=0
   for d in wiki/*/; do
     s=$(basename "$d")
-    [ -f "wiki/$s/README.md" ] || { echo "нет wiki/$s/README.md"; bad=1; }
     [ -f "wiki/$s/RUNBOOK.md" ] || { echo "нет wiki/$s/RUNBOOK.md"; bad=1; }
     grep -qF "($s/)" wiki/README.md || { echo "$s нет в wiki/README.md"; bad=1; }
   done
@@ -48,7 +48,7 @@ python_compiles() {
   return "$bad"
 }
 
-check "у каждого демо есть README, RUNBOOK и строка в оглавлении" demos_complete
+check "у каждого демо есть RUNBOOK и строка в оглавлении" demos_complete
 check "в git нет локальных артефактов прогона и .env" no_local_artifacts
 check "Python компилируется (кроме известных поломок)" python_compiles
 

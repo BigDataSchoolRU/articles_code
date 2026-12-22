@@ -1,7 +1,7 @@
 # Код к Wiki-статьям BigDataSchool
 
-Одна подпапка на статью. Внутри каждой лежат файлы кода, README с составом и публичный RUNBOOK
-с пошаговым прогоном.
+Одна подпапка на статью. Внутри каждой лежат файлы кода и публичный RUNBOOK с пошаговым
+прогоном, у части статей ещё README с составом.
 
 | Папка | Статья |
 |---|---|
@@ -92,45 +92,44 @@
 | [apache_cloudberry](apache_cloudberry/) | [Apache Cloudberry](https://bigdataschool.ru/wiki/apache_cloudberry/) |
 | [apache_paimon](apache_paimon/) | [Apache Paimon](https://bigdataschool.ru/wiki/apache_paimon/) |
 | [agent_skills](agent_skills/) | [Agent Skills](https://bigdataschool.ru/wiki/agent_skills/) |
-- data_analyst | аналитик данных
-- b_tree | B-tree
-- onnx | ONNX
-- model_monitoring | model monitoring
-- multikollinearnost | Мультиколлинеарность
-- environment_variable | Environment variable
-- data_mining | Data mining
-- nifi | NiFi
-- segmentation_image | Segmentation image
-- spark_sql | Spark SQL
-- object_detection | Object detection
-- machine_learning | machine learning
-- klassifikacziya | Классификация
-- tochnost_raspoznavaniya | Точность распознавания
-- prognozirovanie | Прогнозирование
-- spec_driven_development | Spec Driven Development
-- transaction_isolation | Изоляция транзакций
-- llm_gateway | AI Gateway
-- langfuse | Langfuse
-- feature_store | Feature Store
-- cqrs | CQRS
-- mlflow | MLflow
-- data_virtualization | Виртуализация данных
-- rlhf | RLHF
-- zookeeper | ZooKeeper
-- hive_wiki | Apache Hive
-- data_profiling | data profiling
-- llm_routing | LLM routing
-- knowledge_distillation | Дистилляция модели
-- columnar_storage | Колоночная база данных
-- prompt_management | Управление промптами
-- pitr | Восстановление на момент времени
-- continuous_training | Непрерывное обучение моделей
-- ml_pipeline | ML пайплайн
-- mpp | MPP архитектура
-- model_registry | Model Registry
-- foreign_data_wrapper | FDW PostgreSQL
-- experiment_tracking | Experiment tracking
-- one_big_table | One Big Table
-- dpo | DPO
-- ml_kem | ML-KEM
-- ml_dsa | ML-DSA
+| [data_analyst](data_analyst/) | [Аналитик данных](https://bigdataschool.ru/wiki/data_analyst/) |
+| [b_tree](b_tree/) | [B-tree](https://bigdataschool.ru/wiki/b_tree/) |
+| [onnx](onnx/) | [ONNX](https://bigdataschool.ru/wiki/onnx/) |
+| [model_monitoring](model_monitoring/) | [Model monitoring](https://bigdataschool.ru/wiki/model_monitoring/) |
+| [multikollinearnost](multikollinearnost/) | [Мультиколлинеарность](https://bigdataschool.ru/wiki/multikollinearnost/) |
+| [environment_variable](environment_variable/) | [Environment variable](https://bigdataschool.ru/wiki/environment-variable/) |
+| [data_mining](data_mining/) | [Data mining](https://bigdataschool.ru/wiki/data-mining/) |
+| [nifi](nifi/) | [NiFi](https://bigdataschool.ru/wiki/nifi/) |
+| [segmentation_image](segmentation_image/) | [Segmentation image](https://bigdataschool.ru/wiki/segmentation-image/) |
+| [spark_sql](spark_sql/) | [Spark SQL](https://bigdataschool.ru/wiki/spark-sql/) |
+| [object_detection](object_detection/) | [Object detection](https://bigdataschool.ru/wiki/object-detection/) |
+| [machine_learning](machine_learning/) | [Machine learning](https://bigdataschool.ru/wiki/machine-learning/) |
+| [klassifikacziya](klassifikacziya/) | [Классификация](https://bigdataschool.ru/wiki/klassifikacziya/) |
+| [tochnost_raspoznavaniya](tochnost_raspoznavaniya/) | [Точность распознавания](https://bigdataschool.ru/wiki/tochnost-raspoznavaniya/) |
+| [prognozirovanie](prognozirovanie/) | [Прогнозирование](https://bigdataschool.ru/wiki/prognozirovanie/) |
+| [spec_driven_development](spec_driven_development/) | [Spec Driven Development](https://bigdataschool.ru/wiki/spec_driven_development/) |
+| [transaction_isolation](transaction_isolation/) | [Изоляция транзакций](https://bigdataschool.ru/wiki/transaction_isolation/) |
+| [llm_gateway](llm_gateway/) | [AI Gateway](https://bigdataschool.ru/wiki/llm_gateway/) |
+| [langfuse](langfuse/) | [Langfuse](https://bigdataschool.ru/wiki/langfuse/) |
+| [feature_store](feature_store/) | [Feature Store](https://bigdataschool.ru/wiki/feature_store/) |
+| [cqrs](cqrs/) | [CQRS](https://bigdataschool.ru/wiki/cqrs/) |
+| [mlflow](mlflow/) | [MLflow](https://bigdataschool.ru/wiki/mlflow/) |
+| [data_virtualization](data_virtualization/) | [Виртуализация данных](https://bigdataschool.ru/wiki/data_virtualization/) |
+| [rlhf](rlhf/) | [RLHF](https://bigdataschool.ru/wiki/rlhf/) |
+| [zookeeper](zookeeper/) | [ZooKeeper](https://bigdataschool.ru/wiki/zookeeper/) |
+| [hive_wiki](hive_wiki/) | [Apache Hive](https://bigdataschool.ru/wiki/hive-wiki/) |
+| [data_profiling](data_profiling/) | [Data profiling](https://bigdataschool.ru/wiki/data_profiling/) |
+| [llm_routing](llm_routing/) | [LLM routing](https://bigdataschool.ru/wiki/llm_routing/) |
+| [knowledge_distillation](knowledge_distillation/) | [Дистилляция модели](https://bigdataschool.ru/wiki/knowledge_distillation/) |
+| [columnar_storage](columnar_storage/) | [Колоночная база данных](https://bigdataschool.ru/wiki/columnar_storage/) |
+| [prompt_management](prompt_management/) | [Управление промптами](https://bigdataschool.ru/wiki/prompt_management/) |
+| [pitr](pitr/) | [Восстановление на момент времени](https://bigdataschool.ru/wiki/pitr/) |
+| [ml_pipeline](ml_pipeline/) | [ML пайплайн](https://bigdataschool.ru/wiki/ml_pipeline/) |
+| [mpp](mpp/) | [MPP архитектура](https://bigdataschool.ru/wiki/mpp/) |
+| [model_registry](model_registry/) | [Model Registry](https://bigdataschool.ru/wiki/model_registry/) |
+| [foreign_data_wrapper](foreign_data_wrapper/) | [FDW PostgreSQL](https://bigdataschool.ru/wiki/foreign_data_wrapper/) |
+| [experiment_tracking](experiment_tracking/) | [Experiment tracking](https://bigdataschool.ru/wiki/experiment_tracking/) |
+| [one_big_table](one_big_table/) | [One Big Table](https://bigdataschool.ru/wiki/one_big_table/) |
+| [dpo](dpo/) | [DPO](https://bigdataschool.ru/wiki/dpo/) |
+| [ml_kem](ml_kem/) | [ML-KEM](https://bigdataschool.ru/wiki/ml_kem/) |
+| [ml_dsa](ml_dsa/) | [ML-DSA](https://bigdataschool.ru/wiki/ml_dsa/) |

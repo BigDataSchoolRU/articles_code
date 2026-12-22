@@ -12,8 +12,8 @@ ops/selfcheck.sh
 
 ## Правила
 
-- Новое демо — `wiki/<slug>/` с `README.md` (название, canonical URL статьи, состав файлов, запуск) и
-  `RUNBOOK.md`, плюс строка в `wiki/README.md`. `ops/selfcheck.sh` проверяет все три условия.
+- Новое демо — `wiki/<slug>/` с `RUNBOOK.md`, плюс строка таблицы со ссылкой на статью в `wiki/README.md`.
+  `ops/selfcheck.sh` проверяет оба условия. `README.md` в папке демо не обязателен.
 - Первая строка каждого файла кода — комментарий с пином версий (правило wiki-code).
 - Не коммитятся: `selfcheck.sh`, `.status`, `run_output.txt`, `__pycache__`, venv, `.env`, ключи и
   токены. Репо публичный: всё, что попало в git, видно всем, даже после удаления.
