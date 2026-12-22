@@ -174,7 +174,7 @@ def make_tools(backend, cache, invalidate_on_write=True):
 
 
 def _model_node(script):
-    # Скриптованная модель: на шаге n отдаёт заранее заданные tool_calls
+    # Заглушка LLM по сценарию: на шаге n отдаёт заранее заданные tool_calls
     def node(state):
         n = sum(isinstance(m, AIMessage) for m in state["messages"])
         if n < len(script):
