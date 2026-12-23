@@ -7,7 +7,7 @@ CRITICAL_THRESHOLD = 10.0
 consumer = KafkaConsumer(
     'sensor-data',
     bootstrap_servers=['localhost:9092'],
-    auto_offset_reset='earliest', # Читать только новые
+    auto_offset_reset='earliest', # Новая группа читает топик с начала
     group_id='alert-system-group',
     value_deserializer=lambda x: json.loads(x.decode('utf-8'))
 )

@@ -66,7 +66,7 @@ DBT_PROFILES_DIR=. dbt build
 `public.stg_orders` как VIEW, затем `5 of 8` строит `public.fct_daily_orders` как TABLE.
 dbt сам поставил `stg_orders` раньше `fct_daily_orders`, потому что вторая модель
 ссылается на первую через `{{ ref('stg_orders') }}` — это и есть граф зависимостей (DAG),
-dbt не спрашивает порядок, он его вычисляет. Между двумя моделями проходят шесть тестов
+dbt не спрашивает порядок, он его вычисляет. Три теста проходят между моделями и ещё три после второй
 (`not_null`, `unique`, `accepted_values`, `relationships`), все со статусом `PASS`.
 Строка в самом конце: `Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8`.
 

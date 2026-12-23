@@ -100,7 +100,7 @@ docker exec event_streaming_kafka /opt/kafka/bin/kafka-consumer-groups.sh \
 ## Шаг 5. Погасить стенд
 
 ```bash
-docker compose down        # контейнер снести, данные оставить
+docker compose stop        # остановить, данные топика останутся в контейнере
 docker compose down -v     # снести вместе с данными топика
 ```
 

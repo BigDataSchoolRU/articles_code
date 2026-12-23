@@ -22,6 +22,7 @@ macOS (arm64), Homebrew, LevelDB 1.23, Python 3.12, `plyvel` 1.5.1.
 
 ```bash
 brew install leveldb snappy
+pip install setuptools wheel  # нужны сборке с --no-build-isolation
 CXXFLAGS="-I$(brew --prefix leveldb)/include -I$(brew --prefix snappy)/include -fno-rtti" \
 LDFLAGS="-L$(brew --prefix leveldb)/lib -L$(brew --prefix snappy)/lib" \
 pip install --force-reinstall --no-cache-dir --no-build-isolation plyvel

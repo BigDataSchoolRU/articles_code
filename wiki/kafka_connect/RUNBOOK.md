@@ -13,6 +13,7 @@
 ## Шаг 1. Поднять брокер и worker
 
 ```
+mkdir -p data
 docker compose up -d
 curl -s http://localhost:8083/
 ```

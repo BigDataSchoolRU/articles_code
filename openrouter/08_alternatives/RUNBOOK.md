@@ -6,10 +6,10 @@
 ## Шаг 1. Установка LiteLLM
 
 ```bash
-pip install litellm --break-system-packages
+pip install litellm==1.60.2 --break-system-packages
 ```
 
-Проверка: `python3 -c "import litellm; print(litellm.__version__)"` печатает версию без ошибок импорта.
+Проверка: `python3 -c "from importlib.metadata import version; print(version('litellm'))"` печатает версию без ошибок импорта.
 
 ## Шаг 2. Вызов OpenRouter через LiteLLM (litellm_demo.py)
 

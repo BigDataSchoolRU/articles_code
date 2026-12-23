@@ -50,7 +50,7 @@ result = agg.join(dim, "key")
 # шаг 1: дерево планов до выполнения
 result.explain("formatted")
 
-# два action = два job
+# два action = два job без AQE; с AQE стадии shuffle уходят отдельными job, их больше
 groups = result.count()
 top = result.orderBy(F.desc("total")).limit(5).collect()
 print(f"action 1: групп {groups}; action 2: строк в топе {len(top)}")

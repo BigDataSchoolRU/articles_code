@@ -24,6 +24,7 @@ Python 3.11+, PostgreSQL 14+ с правом создавать базы. Пак
 ```bash
 python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
+# сначала замените techfriends на своего пользователя PostgreSQL в строках подключения *.py
 ./.venv/bin/python3 db_setup.py
 ./.venv/bin/python3 expectations_demo.py
 ```

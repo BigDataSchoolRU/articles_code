@@ -6,7 +6,7 @@
 чтобы процессор (processor.py) мог показать механизм watermark и tumbling-окна.
 
 Топик stream_processing_events создаётся заранее (autocreate выключен на стенде):
-    docker exec event_streaming_kafka /opt/kafka/bin/kafka-topics.sh \
+    docker compose exec kafka /opt/kafka/bin/kafka-topics.sh \
         --create --topic stream_processing_events \
         --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
 """

@@ -20,6 +20,6 @@ Docker Compose v2, PostgreSQL-клиент `psql`, `curl`, `bc`. Подробн�
 2. `docker compose -f clickhouse_target_compose.yml up -d`
 3. `psql 'postgresql://postgres:postgres@localhost:9901/postgres' -f source_schema.sql`
 4. `psql 'postgresql://postgres:peerdb@localhost:9900/postgres' -f peerdb_mirror.sql`
-5. `./cdc_dedup_demo.sh`
+5. `bash cdc_dedup_demo.sh`
 
 Подробно, с ожидаемым выводом и разбором граблей — в `RUNBOOK.md`.

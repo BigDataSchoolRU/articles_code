@@ -6,7 +6,7 @@ if not m:
     raise SystemExit("не удалось разобрать версию OpenSSL")
 ver = tuple(int(x) for x in m.groups())
 if ver < (3, 5, 0):
-    raise SystemExit(f"версия {'.'.join(map(str, ver))} ниже 3.5: нет ML-KEM/ML-DSA/SLH-DSA, нужен образ alpine:3.22 с apk add openssl")
+    raise SystemExit(f"версия {'.'.join(map(str, ver))} ниже 3.5: нет ML-KEM/ML-DSA/SLH-DSA, нужен образ с Python и OpenSSL 3.5+, например python:3.13.9-slim-trixie")
 print(f"версия со стенда: {'.'.join(map(str, ver))} (в статье писать её, а не версию из release notes)")
 
 kem = txt(["openssl", "list", "-kem-algorithms"])

@@ -62,5 +62,5 @@ docker compose -p wiki-llm_routing down -v
 - **pull access denied или manifest unknown.** Тег образа не найден. Выберите существующий тег на https://github.com/BerriAI/litellm/pkgs/container/litellm и замените его в `compose.yaml`.
 - **Контейнер не становится healthy.** Посмотрите `docker compose -p wiki-llm_routing logs litellm`. Часто виноват синтаксис `litellm_config.yaml`.
 - **Во втором вызове ответил strong или пришла ошибка 500.** Ваша версия может не поддерживать `mock_testing_fallbacks` или не принимать `mock_response` без ключа. Сверьтесь с документацией proxy/reliability для вашей версии.
-- **Порт 4000 занят.** Освободите порт или поменяйте левую часть проброса в `compose.yaml`.
+- **Порт 4000 занят.** Освободите порт или поменяйте левую часть проброса в `compose.yaml` и порт в строке `URL` в `demo_fallback.py` и `demo_length_rule.py`.
 - **Заголовков x-litellm нет.** Это зависит от версии. Ориентируйтесь на поля `model` и `текст`.

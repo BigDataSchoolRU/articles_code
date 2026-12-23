@@ -31,8 +31,10 @@ python3.12 -m venv .venv
 ```
 
 2. Скачать модели: `ollama pull qwen2.5:7b` и `ollama pull nomic-embed-text`
-3. Собрать индекс: `graphrag index --root .`
-4. Задать вопрос: `graphrag query --root . --method local "ваш вопрос"`
+3. Создать промпты и вернуть готовый конфиг: выполнить `graphrag init` из шага 3 `RUNBOOK.md`, затем
+   `git checkout -- settings.yaml`
+4. Собрать индекс: `graphrag index --root .`
+5. Задать вопрос: `graphrag query --root . --method local "ваш вопрос"`
 
 Подробный порядок с проверкой после каждого шага в `RUNBOOK.md`.
 

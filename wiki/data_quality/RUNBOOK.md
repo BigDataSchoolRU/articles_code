@@ -13,8 +13,8 @@ bigdataschool.ru: создаёт таблицу с намеренными деф
 
 Подставьте свои значения:
 
-- `PGUSER` — пользователь PostgreSQL с правом `CREATEDB` (в примерах ниже `techfriends`, замените
-  на своего)
+- Пользователь PostgreSQL с правом `CREATEDB`: замените `techfriends` на своего в `db_setup.py` и
+  `expectations_demo.py`
 - Адрес PostgreSQL — в примерах `localhost:5432`, если ваш сервер слушает на другом хосте или
   порту, поправьте строку подключения в `db_setup.py` и `expectations_demo.py`
 

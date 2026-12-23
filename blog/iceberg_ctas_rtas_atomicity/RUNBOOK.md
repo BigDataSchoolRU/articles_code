@@ -6,7 +6,7 @@
 
 - Linux или macOS, 4 ГБ свободной памяти, около 1,5 ГБ на диске.
 - Python 3.11 или 3.12.
-- Java 17 (подходит и 11). Нужна для JVM Spark. Если Java не установлена, `selfcheck.py` сам скачает Eclipse Temurin 17 в каталог `.jdk` через пакет `install-jdk`.
+- Java 17 (подходит и 11). Нужна для JVM Spark. Если Java не установлена, поставьте Eclipse Temurin 17 в каталог `.jdk` через пакет `install-jdk`, команда в шаге 1.
 - Доступ к Maven Central при первом запуске: Spark скачает `org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.10.1` в локальный кеш Ivy. Для автоскачивания JDK нужен доступ к api.adoptium.net.
 
 Пины версий:
@@ -22,7 +22,7 @@
 
 Переменные окружения:
 
-- `JAVA_HOME` — если `java` нет в `PATH`. При запуске через `selfcheck.py` можно не выставлять: он найдёт JDK в `.jdk` или скачает его.
+- `JAVA_HOME` — если `java` нет в `PATH`. Укажите каталог JDK, например тот, что напечатала команда из шага 1.
 
 Ключей, токенов и паролей демо не требуют.
 
@@ -145,26 +145,12 @@ UDF `boom_at` бросает `RuntimeError: INJECTED_FAILURE at order_id=7000`. 
 
 Шаг прошёл, если код 0 и разница строк равна 0. Цифры времени зависят от машины, сравнивайте варианты между собой, а не с чужим стендом.
 
-## Шаг 8. Полный прогон одной командой
-
-```bash
-.venv/bin/python selfcheck.py
-cat run_output.txt
-cat .status
-```
-
-Что в выводе: в `run_output.txt` первая строка с датой и `python3 3.x.y`, затем строка, откуда взята Java (`JAVA_HOME`, `PATH`, кеш `.jdk` или скачан Temurin 17), строка `java: ... version "17..."`, блоки `########## DEMO <файл> ##########` и `[OK]` или `[FAIL]` после каждого, в конце `########## ИТОГ ##########`. В `.status` одна строка вида `0 2026-11-21T10:00:00Z`.
-
-Шаг прошёл, если `.status` начинается с `0`. Фоновый вариант: `.venv/bin/python selfcheck.py --detach` сразу возвращает управление, `.status` появится по окончании.
-
 ## Если не так
 
-- `JAVA_HOME is not set` и `JAVA_GATEWAY_EXITED`: Java не найдена. Поставьте JDK 17 и выставьте `JAVA_HOME`, либо скачайте его командой из шага 1, либо запускайте через `selfcheck.py`, который скачает Temurin сам.
-- В `run_output.txt` строка `java: не нашли и не смогли скачать Temurin 17`: нет доступа к api.adoptium.net. Поставьте JDK вручную и выставьте `JAVA_HOME`.
+- `JAVA_HOME is not set` и `JAVA_GATEWAY_EXITED`: Java не найдена. Поставьте JDK 17 и выставьте `JAVA_HOME`, либо скачайте его командой из шага 1.
 - Зависание или ошибка на `:: resolving dependencies`: нет доступа к Maven Central. Проверьте сеть или прокси, повторите запуск, артефакт закешируется.
 - `ParseException: [UNSUPPORTED_FEATURE.SET_TABLE_PROPERTY] ... owner is a reserved table property`: в `TBLPROPERTIES` попало `owner`. В Spark 3.5 это зарезервированное свойство, его задаёт сам Spark. Используйте другое имя ключа, в демо это `team`.
 - `ClassNotFoundException` для `org.apache.iceberg.spark.SparkCatalog`: версия pyspark не 3.5.x или изменена константа `ICEBERG_VERSION` на версию без артефакта `iceberg-spark-runtime-3.5_2.12`.
 - `Python worker exited unexpectedly` вместо `INJECTED_FAILURE`: воркер запускается другим интерпретатором. Запускайте демо через `.venv/bin/python`, демо само выставляет `PYSPARK_PYTHON`.
 - `OutOfMemoryError`: закройте лишние JVM или уменьшите `ROWS` в `06_compare_rtas_vs_overwrite.py`.
-- `.status` начинается не с `0`: найдите в `run_output.txt` блок с `[FAIL]` и последние строки stderr под ним.
 - Результаты шагов 3 и 5 отличаются от описанных: это не обязательно ошибка. Поведение SparkSessionCatalog и отката после RTAS зависит от версии Iceberg и реализации каталога, фиксируйте фактический вывод.

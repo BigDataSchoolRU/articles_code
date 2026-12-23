@@ -8,8 +8,6 @@ import os
 
 # Название бакета (должен быть создан заранее!)
 BUCKET_NAME = "airflow-course" 
-# Имя файла с датой запуска
-KEY_NAME = "users_export_{{ ds }}.csv"
 
 def export_postgres_to_s3(ds, **kwargs):
     # 1. Забираем данные из Postgres
@@ -33,15 +31,17 @@ def export_postgres_to_s3(ds, **kwargs):
     # 3. Загружаем в S3 (MinIO или Yandex)
     # Используем conn_id, который мы настроили (minio_s3 или yandex_s3)
     s3_hook = S3Hook(aws_conn_id="Yandex_s3") 
+    # Внутри функции шаблон {{ ds }} не раскрывается, дату подставляем сами
+    key_name = f"users_export_{ds}.csv"
     
     s3_hook.load_file(
         filename=local_filename,
-        key=KEY_NAME,         # Имя файла в облаке
+        key=key_name,         # Имя файла в облаке
         bucket_name=BUCKET_NAME,
         replace=True          # Перезаписывать, если файл уже есть (Идемпотентность!)
     )
     
-    print(f"Файл успешно загружен в S3: {BUCKET_NAME}/{KEY_NAME}")
+    print(f"Файл успешно загружен в S3: {BUCKET_NAME}/{key_name}")
     
     # 4. Убираем за собой (удаляем локальный файл)
     os.remove(local_filename)

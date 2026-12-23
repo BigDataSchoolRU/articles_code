@@ -24,6 +24,7 @@ Python 3.12, `pandas` 3.0.5, `psycopg[binary]` 3.3.4, локальный Postgre
 python3 -m venv .venv
 ./.venv/bin/python3 -m pip install "pandas==3.0.5" "psycopg[binary]==3.3.4"
 
+# сначала замените techfriends на своего пользователя PostgreSQL в строках подключения *.py
 ./.venv/bin/python3 db_setup.py
 ./.venv/bin/python3 etl_pipeline.py
 ```

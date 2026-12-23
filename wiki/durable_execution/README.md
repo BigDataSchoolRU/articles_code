@@ -24,6 +24,7 @@ Python 3.12, `dbos` 2.31.0, `psycopg[binary]` 3.3.4. Нужен доступны
 
 ```bash
 python3 -m pip install dbos "psycopg[binary]"
+# сначала замените techfriends на своего пользователя PostgreSQL в строках подключения *.py
 python3 db_setup.py
 python3 -u workflow_recovery_demo.py start
 ```

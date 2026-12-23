@@ -27,6 +27,6 @@
 2. Поставить клиент: `pip install "ollama==0.6.2"`.
 3. Одиночный вызов с трассировкой: `python3 llm_trace.py`.
 4. Offline-eval двух версий промпта: `python3 eval_run.py`.
-5. Тот же прогон на другой модели: `LLMOPS_MODEL=llama3.1:8b python3 eval_run.py`.
+5. Тот же прогон на другой модели, сначала `ollama pull llama3.1:8b`: `LLMOPS_MODEL=llama3.1:8b python3 eval_run.py`.
 
 Подробный порядок с проверками и разбором ошибок в `RUNBOOK.md`.

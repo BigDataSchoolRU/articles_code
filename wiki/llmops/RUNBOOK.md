@@ -77,6 +77,7 @@ wc -l traces.jsonl
 ## Шаг 5. Прогнать тот же промпт на другой модели
 
 ```bash
+ollama pull llama3.1:8b
 LLMOPS_MODEL=llama3.1:8b ./.venv/bin/python3 eval_run.py
 ```
 

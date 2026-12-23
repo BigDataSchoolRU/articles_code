@@ -73,7 +73,8 @@ cat events_full.jsonl
 docker exec dbz_pg psql -U postgres -d shopdb -c "select slot_name, plugin, active from pg_replication_slots;"
 ```
 
-Проверка: два активных слота с плагином `pgoutput`. Слот, у которого `active` равен `f`, держит
+Проверка: два слота с плагином `pgoutput`. Активен один, слот первого сервера неактивен, потому
+что на шаге 5 `dbz_server` остановлен. Слот, у которого `active` равен `f`, держит
 WAL и рано или поздно заполнит диск.
 
 ## Уборка
@@ -81,7 +82,11 @@ WAL и рано или поздно заполнит диск.
 ```bash
 docker compose --profile full down -v
 pkill -f event_sink.py
+rm -rf data events.jsonl events_full.jsonl
 ```
+
+Каталог `data` хранит позиции чтения, `down -v` его не трогает. Если его оставить, повторный прогон
+продолжит со старых позиций. На Linux файлы в нём может создать другой пользователь, тогда нужен `sudo`.
 
 ## Если не так
 

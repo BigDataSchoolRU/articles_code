@@ -15,7 +15,7 @@ Gold. Никакой внешней инфраструктуры не требу
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install duckdb==1.5.5
+pip install duckdb==1.5.5 pandas
 ```
 
 ## Шаг 1. Запуск демо
