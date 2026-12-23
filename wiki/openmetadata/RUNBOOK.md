@@ -11,7 +11,8 @@ store) через официальный docker-compose, сканирует ре
 - Python 3.12, venv с пакетом `openmetadata-ingestion==2.0.0` (`pip install openmetadata-ingestion==2.0.0`, тянет за собой `requests`)
 - Источник для сканирования: любая PostgreSQL-база, до которой дотягивается Python-скрипт
   (в примерах ниже — `localhost:5432`, база `semantic_layer_demo`, пользователь без пароля,
-  подставьте свои `hostPort` / `database` / `username` в `ingest_postgres_metadata.py`)
+  подставьте свои `hostPort` / `database` / `username` в `ingest_postgres_metadata.py` и полное имя своей таблицы в `TABLE_FQN`
+  в `query_context_layer_mcp.py`; демо-базу создаёт `../semantic_layer/db_setup.py`)
 - Минимум 6 GiB памяти и 4 vCPU, выделенных Docker
 - **Порт 5432 на хосте.** Если у вас уже что-то слушает `5432` (например локальный Postgres),
   в `docker-compose-postgres.yml` порт metadata-store контейнера уже перемаплен на `15432:5432` —
@@ -74,13 +75,14 @@ markdown-документ с схемой таблицы (колонки, тип
 
 - **`execute_migrate_all` падает с `remaining connection slots are reserved for non-replication
   superuser connections`.** У образа `docker.getcollate.io/openmetadata/postgresql` по умолчанию
-  `max_connections=20`, миграции этого не хватает. В `docker-compose-postgres.yml` у сервиса
-  `postgresql` добавьте в `command` флаг `-c max_connections=200`, пересоздайте контейнер
-  (`docker compose up -d postgresql`) и повторите `docker compose up -d`.
+  `max_connections=20`, миграции этого не хватает. В `docker-compose-postgres.yml` уже задано
+  `max_connections=200`. Если контейнер создан раньше, пересоздайте его:
+  `docker compose -f docker-compose-postgres.yml up -d --force-recreate postgresql`, затем повторите
+  `docker compose -f docker-compose-postgres.yml up -d`.
 - **Контейнер `openmetadata_postgresql` не проходит healthcheck, в логах `database
   "openmetadata_db" does not exist`.** Инициализация БД была прервана на середине (например той
   же нехваткой соединений или прерыванием контейнера) и не успела создать прикладную базу.
-  Полная переинициализация: `docker compose down`, удалить каталог bind-mount
+  Полная переинициализация: `docker compose -f docker-compose-postgres.yml down`, удалить каталог bind-mount
   `docker-volume/db-data-postgres`, поднять стенд заново с нуля.
 - **`ingest_postgres_metadata.py` падает на аутентификации к источнику.** Локальный Postgres с
   доверительной (trust) аутентификацией пароль не проверяет, но пустую строку коннектор не

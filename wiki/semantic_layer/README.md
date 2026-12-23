@@ -23,7 +23,7 @@ Python 3.12, PostgreSQL 13+, `dbt-core` 1.12.3, `dbt-postgres` 1.11.0, `dbt-metr
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/pip install dbt-core dbt-postgres dbt-metricflow
+./.venv/bin/pip install dbt-core dbt-postgres dbt-metricflow "psycopg[binary]"
 ./.venv/bin/python3 db_setup.py
 export DBT_PROFILES_DIR=.
 ./.venv/bin/dbt build

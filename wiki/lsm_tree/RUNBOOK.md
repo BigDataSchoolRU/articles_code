@@ -21,6 +21,7 @@ plyvel. Внешние сервисы не нужны — вся работа и
 brew install leveldb snappy
 python3 -m venv <ваш_venv>
 source <ваш_venv>/bin/activate
+pip install setuptools wheel  # нужны сборке с --no-build-isolation
 CXXFLAGS="-I$(brew --prefix leveldb)/include -I$(brew --prefix snappy)/include -fno-rtti" \
 LDFLAGS="-L$(brew --prefix leveldb)/lib -L$(brew --prefix snappy)/lib" \
 pip install --no-cache-dir --no-build-isolation plyvel==1.5.1

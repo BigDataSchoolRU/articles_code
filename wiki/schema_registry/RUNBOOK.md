@@ -78,5 +78,6 @@ docker compose down
 - **Python не видит модуль confluent_kafka.** Пакет поставлен в другое окружение, проверьте
   тем же интерпретатором: `python3 -c "import confluent_kafka; print(confluent_kafka.version())"`.
 - **`is_compatible` возвращает не то, что в статье.** В subject остались версии от прошлых
-  прогонов. Скрипт чистит subject сам, но если вы гоняли запросы руками, удалите subject:
-  `curl -X DELETE "http://localhost:8081/subjects/orders-value?permanent=true"`.
+  прогонов. Скрипт чистит subject сам, но если вы гоняли запросы руками, удалите subject
+  двумя запросами, без первого реестр откажет: `curl -X DELETE http://localhost:8081/subjects/orders-value`,
+  затем `curl -X DELETE "http://localhost:8081/subjects/orders-value?permanent=true"`.

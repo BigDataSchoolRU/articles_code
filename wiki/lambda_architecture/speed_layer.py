@@ -20,7 +20,10 @@ IDLE_LIMIT = 5  # столько пустых опросов подряд пос
 
 
 def read_watermark(con) -> int:
-    row = con.execute("SELECT watermark FROM batch_meta").fetchone()
+    try:
+        row = con.execute("SELECT watermark FROM batch_meta").fetchone()
+    except duckdb.CatalogException:  # таблицы ещё нет
+        row = None
     if row is None:
         raise SystemExit("нет batch_meta, сначала запустите batch_layer.py")
     return row[0]

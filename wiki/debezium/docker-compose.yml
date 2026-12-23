@@ -23,6 +23,9 @@ services:
   server:
     image: quay.io/debezium/server:3.6.1.Final
     container_name: dbz_server
+    # на Linux имя host.docker.internal само не появляется, а приёмник событий слушает на хосте
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - postgres
     volumes:
@@ -33,6 +36,9 @@ services:
   server_full:
     image: quay.io/debezium/server:3.6.1.Final
     container_name: dbz_server_full
+    # на Linux имя host.docker.internal само не появляется, а приёмник событий слушает на хосте
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     profiles: ["full"]
     depends_on:
       - postgres

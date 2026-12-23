@@ -15,13 +15,18 @@
 | PostgreSQL | 18.4 |
 
 Что должно быть доступно: запущенный PostgreSQL на `localhost:5432` и право создавать базы.
-Имя пользователя, хост и порт подставьте свои в `configuration.yml`.
+Имя пользователя, хост и порт подставьте свои в `configuration.yml` и в переменные `PGHOST`, `PGPORT`,
+`PGUSER`: скрипты подключаются сами и `configuration.yml` не читают.
+
+Запускайте демо с 9 до 15 часов по времени сервера PostgreSQL. Строки отсчитываются от текущего момента,
+а проверки берут `current_date`: ночью и вечером часть строк попадёт в соседние сутки, и результат
+разойдётся с описанным.
 
 ## Шаг 1. Зависимости
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/python3 -m pip install soda-core-postgres==3.5.6 psycopg[binary]==3.3.4
+./.venv/bin/python3 -m pip install soda-core-postgres==3.5.6 "psycopg[binary]==3.3.4"
 ```
 
 В выводе должно быть `Successfully installed soda-core-3.5.6 soda-core-postgres-3.5.6`.
@@ -101,7 +106,7 @@ python3 -m venv .venv
 явно, в жизни такой запрос ломается молча в ночном расчёте.
 
 **`connection to server on socket failed`.** PostgreSQL не запущен либо слушает другой порт.
-Проверьте `pg_isready` и правьте `configuration.yml`.
+Проверьте `pg_isready`, поправьте `configuration.yml` и переменные `PGHOST`, `PGPORT`, `PGUSER`.
 
 **Проверка схемы проходит там, где ждали провала.** SodaCL сравнивает состав колонок с тем,
 что перечислено в `checks.yml`. Если вы правили список колонок, сверьте имена: переименование

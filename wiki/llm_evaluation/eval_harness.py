@@ -141,7 +141,8 @@ def main() -> None:
             disagreements.append(r["id"])
 
     avg_similarity = sum(r["similarity"] for r in results) / len(results)
-    avg_judge = sum(r["judge_score"] for r in results if r["judge_score"] is not None) / len(results)
+    judged = [r["judge_score"] for r in results if r["judge_score"] is not None]
+    avg_judge = sum(judged) / len(judged) if judged else float("nan")  # ответы без оценки не считаем
     print(f"\nСредний similarity: {avg_similarity:.4f}, средний балл судьи: {avg_judge:.2f}")
 
     if disagreements:

@@ -25,6 +25,7 @@ Python 3.12, `psycopg[binary]` 3.3.4, локальный PostgreSQL 18.
 python3 -m venv .venv
 ./.venv/bin/python3 -m pip install "psycopg[binary]==3.3.4"
 
+# сначала замените techfriends на своего пользователя PostgreSQL в строках подключения *.py
 ./.venv/bin/python3 db_setup.py
 ./.venv/bin/python3 elt_pipeline.py
 ```

@@ -21,6 +21,7 @@ services:
     container_name: sr_demo_registry
     depends_on:
       - kafka
+    restart: on-failure  # брокер может ещё не принимать соединения
     ports:
       - "8081:8081"
     environment:

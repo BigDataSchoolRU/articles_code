@@ -58,6 +58,7 @@ python3 agent_graph.py
 
 ```bash
 # протестировано для langchain-ollama 1.1.0, Ollama 0.32.9
+ollama pull llama3.1:8b
 OLLAMA_MODEL=llama3.1:8b python3 agent_graph.py
 ```
 

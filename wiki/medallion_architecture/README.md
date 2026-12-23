@@ -23,7 +23,7 @@ Python 3.12+, `duckdb` 1.5.5. Оператор `MERGE INTO` доступен н�
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install duckdb==1.5.5
+pip install duckdb==1.5.5 pandas
 python3 bronze_silver_gold_demo.py
 ```
 

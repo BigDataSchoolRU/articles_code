@@ -58,8 +58,8 @@ completion_models:
     api_key: ollama
 ```
 
-Для эмбеддингов провайдер `ollama` без суффикса `_chat`. Готовый конфиг лежит рядом, его можно
-взять целиком.
+Для эмбеддингов провайдер `ollama` без суффикса `_chat`. Готовый конфиг лежит в репозитории, но
+`init --force` его перезаписал. Вернуть его: `git checkout -- settings.yaml`.
 
 Проверка: `./.venv/bin/python3 -c "import yaml; yaml.safe_load(open('settings.yaml'))"` отрабатывает молча.
 

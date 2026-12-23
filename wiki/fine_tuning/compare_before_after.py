@@ -56,7 +56,7 @@ def report(model, tokenizer, device, title):
 
 
 def main():
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
     # тот же шаблон, что и на обучении: иначе сравнение будет нечестным
     tokenizer.chat_template = CHAT_TEMPLATE

@@ -19,7 +19,7 @@
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/pip install dbt-core dbt-postgres dbt-metricflow
+./.venv/bin/pip install dbt-core dbt-postgres dbt-metricflow "psycopg[binary]"
 ```
 
 Проверка: `./.venv/bin/dbt --version` должен показать установленный плагин `postgres`.

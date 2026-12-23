@@ -1,2 +1,4 @@
 # Пины сняты с рабочего стенда 2026-08-24, Python 3.12.13
 chromadb==1.5.9
+# нужен OllamaEmbeddingFunction, сам chromadb его не ставит
+ollama

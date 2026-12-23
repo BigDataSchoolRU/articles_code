@@ -25,8 +25,8 @@ Python 3.12, soda-core 3.5.6, soda-core-postgres 3.5.6, psycopg 3.3.4, PostgreSQ
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/python3 -m pip install soda-core-postgres==3.5.6 psycopg[binary]==3.3.4
-# правим host, port и username в configuration.yml
+./.venv/bin/python3 -m pip install soda-core-postgres==3.5.6 "psycopg[binary]==3.3.4"
+# правим host, port и username в configuration.yml, те же значения в PGHOST, PGPORT, PGUSER
 ./.venv/bin/python3 demo_setup.py
 ./.venv/bin/python3 demo_scan.py
 ./.venv/bin/python3 demo_baseline.py

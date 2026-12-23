@@ -28,6 +28,7 @@ python3 -m venv .venv
 export DATACONTRACT_POSTGRES_USERNAME=<ваш_пользователь>
 export DATACONTRACT_POSTGRES_PASSWORD=<ваш_пароль>
 
+# сначала замените techfriends на своего пользователя PostgreSQL в строках подключения *.py
 ./.venv/bin/python3 db_setup.py
 ./.venv/bin/datacontract lint orders_contract.yaml
 ./.venv/bin/datacontract test orders_contract.yaml
