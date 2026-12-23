@@ -16,14 +16,15 @@ USERS = 2_000_000  # ключ высокой кардинальности
 def main():
     DATA.mkdir(exist_ok=True)
     con = duck_connect()
-    # Таблица событий; ts растёт с event_id, поэтому zonemaps по ts работают
+    # Таблица событий; ts растёт с event_id, поэтому zonemaps по ts работают.
+    # Период одинаков при любом BENCH_ROWS, иначе фильтр шага 3 не найдёт строк; при 10 млн шаг 3 секунды
     con.execute(f"""
         CREATE TABLE events AS
         SELECT i AS event_id,
                (hash(i) % {USERS})::BIGINT AS user_id,
                ['click','view','buy','cart','search'][(1 + i % 5)::INTEGER] AS category,
                round((hash(i * 7) % 100000)::DOUBLE / 100.0, 2) AS amount,
-               TIMESTAMP '2026-01-01' + to_seconds(i * 3) AS ts
+               TIMESTAMP '2026-01-01' + to_seconds(i * 30000000 // {ROWS}) AS ts
         FROM range({ROWS}) t(i)
     """)
     con.execute(f"""

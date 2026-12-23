@@ -2,7 +2,7 @@ import json
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.providers.apache.kafka.sensors.produce_consume import AwaitMessageTriggerFunctionSensor
+from airflow.providers.apache.kafka.sensors.kafka import AwaitMessageTriggerFunctionSensor
 from datetime import datetime
 
 # Функция-обработчик. Airflow будет передавать в нее каждое новое сообщение из топика.
@@ -15,18 +15,24 @@ def check_event(message):
         
         if data.get("status") == "ready":
             logging.info("Отмашка получена, запускаем обработку.")
-            return True # Возвращаем True, сенсор успешно завершает работу
+            return True # Возвращаем True, сенсор вызывает on_event
             
     except Exception as e:
         logging.warning(f"Пришло сообщение в другом формате, игнорируем: {e}")
         
     return False # Возвращаем False, сенсор продолжает слушать эфир
 
+# Вызывается каждый раз, когда check_event вернула непустой результат.
+# Сам сенсор после этого не завершается, а снова слушает топик, поэтому process_data ниже не запустится.
+# Чтобы дождаться одного события, берите AwaitMessageSensor: 08_kafka_event_driven.py
+def on_event(event, **context):
+    logging.info(f"Событие обработано: {event}")
+
 def process_data():
     logging.info("Имитация тяжелой обработки данных...")
 
 with DAG(
-    dag_id="08.kafka_event_driven",
+    dag_id="08.kafka_custom_sensor",
     start_date=datetime(2023, 1, 1),
     schedule=None,
     catchup=False
@@ -37,8 +43,9 @@ with DAG(
         kafka_config_id="kafka_default", # Ссылка на подключение в Airflow
         topics=["etl_start"],
         # Здесь указываем путь к нашей функции проверки. 
-        # Если файл называется 08_kafka_event_driven.py, то путь такой:
-        apply_function="08_kafka_event_driven.check_event", 
+        # Файл называется 08_kafka_custom_sensor.py, поэтому путь такой:
+        apply_function="08_kafka_custom_sensor.check_event",
+        event_triggered_function=on_event,
         poll_interval=10,
         poll_timeout=3600,
     )

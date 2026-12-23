@@ -35,7 +35,7 @@ PROPERTIES (
     "password" = "Str0ngPass",
     -- compress=false обязателен, иначе clickhouse-jdbc падает с "Magic is not correct"
     "jdbc_uri" = "jdbc:clickhouse://clickhouse:8123?compress=false",
-    "driver_url" = "https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/0.9.4/clickhouse-jdbc-0.9.4-all.jar",
+    "driver_url" = "https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/0.4.6/clickhouse-jdbc-0.4.6-all.jar",
     "driver_class" = "com.clickhouse.jdbc.ClickHouseDriver"
 );
 

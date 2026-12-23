@@ -23,7 +23,7 @@ docker compose up -d --wait
 ## Шаг 2. Версии
 
 ```bash
-python 01_stand_versions.py
+python3 01_stand_versions.py
 ```
 
 В выводе: строки `openssl version: OpenSSL 3.5...`, `nginx -V`, `ssh -V` и `OK: стенд готов`. Шаг прошёл, если код возврата 0.
@@ -31,7 +31,7 @@ python 01_stand_versions.py
 ## Шаг 3. Эталонный nginx
 
 ```bash
-python 02_reference_nginx.py
+python3 02_reference_nginx.py
 ```
 
 В выводе: клиент с `-groups X25519MLKEM768` получает группу `X25519MLKEM768`, клиент с `-groups X25519` получает `X25519`, затем «Контроль пройден». Шаг прошёл, если код 0.
@@ -39,7 +39,7 @@ python 02_reference_nginx.py
 ## Шаг 4. Опрос сайтов
 
 ```bash
-python 03_sites_scan.py
+python3 03_sites_scan.py
 ```
 
 На каждый сайт из `stand/sites.txt` приходится одно рукопожатие с таймаутом 10 секунд. В выводе: время замера в UTC, таблица со статусами «поддерживает», «не поддерживает» или «нет ответа со стенда», строка «Итого». Файл `data/sites_result.csv` создан. Шаг прошёл, если код 0, то есть ответил хотя бы один сайт.
@@ -49,7 +49,7 @@ python 03_sites_scan.py
 ## Шаг 5. SSH
 
 ```bash
-python 04_ssh_kex.py
+python3 04_ssh_kex.py
 ```
 
 В выводе: список постквантовых kex (`mlkem768x25519-sha256`, `sntrup761x25519-sha512` и подобные) и порядок по умолчанию. Шаг прошёл, если код 0.

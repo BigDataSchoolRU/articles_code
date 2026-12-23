@@ -32,7 +32,7 @@ python3 -m venv .venv
 .venv/bin/python 02_langgraph_state.py
 ```
 
-В выводе трассировка из 6 сообщений, число чекпоинтов тредa `t1` и строка `OK: GraphRecursionError при recursion_limit=6`. Шаг прошёл, если код возврата 0.
+В выводе трассировка из 6 сообщений, число чекпоинтов треда `t1` и строка `OK: GraphRecursionError при recursion_limit=6`. Шаг прошёл, если код возврата 0.
 
 ## Шаг 4. Подтверждение действий (approve, edit, reject)
 

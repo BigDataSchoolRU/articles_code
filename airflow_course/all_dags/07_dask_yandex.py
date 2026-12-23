@@ -21,6 +21,7 @@ def offload_to_dask():
     # так как она выполняется в другом процессе/контейнере
     def heavy_processing_task(bucket, pattern, aws_key, aws_secret):
         import dask.dataframe as dd
+        import s3fs
         
         # Настройки для Yandex Object Storage (передаем в s3fs)
         storage_opts = {
@@ -41,34 +42,13 @@ def offload_to_dask():
         
         # Пример тяжелой операции: группировка и подсчет
         # .compute() запускает реальные вычисления на воркере
-        # result = ddf.groupby('date').size().compute()
-        expr = ddf.groupby("date").size()
-        future = client.compute(expr)
-        result = future.result()
+        result = ddf.groupby("date").size().compute().rename("count")
         
         # Сохраняем результат обратно в S3 (в формате CSV для наглядности)
-        #output_path = f"s3://{bucket}/dask_results/report.csv"
-        fs = s3fs.S3FileSystem(
-        key=aws_key,
-        secret=aws_secret,
-        client_kwargs={"endpoint_url": endpoint, "region_name": region},
-        config_kwargs={"s3": {"addressing_style": "path"}},
-    )
-
-    out_key = f"{BUCKET_NAME}/dask_results/report.csv"
-    result = result.rename("count")
-    with fs.open(out_key, "w") as f:
-        result.to_csv(f)
-
-    client.close()
-    return result.to_dict()
-
-        # Превращаем результат (Pandas Series) обратно в Dask DataFrame для записи
-        dd.from_pandas(result, npartitions=1).to_csv(
-            output_path, 
-            storage_options=storage_opts,
-            single_file=True
-        )
+        output_path = f"s3://{bucket}/dask_results/report.csv"
+        fs = s3fs.S3FileSystem(**storage_opts)
+        with fs.open(output_path, "w") as f:
+            result.to_csv(f)
         
         return output_path
 
