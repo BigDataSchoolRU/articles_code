@@ -133,3 +133,4 @@
 | [dpo](dpo/) | [DPO](https://bigdataschool.ru/wiki/dpo/) |
 | [ml_kem](ml_kem/) | [ML-KEM](https://bigdataschool.ru/wiki/ml_kem/) |
 | [ml_dsa](ml_dsa/) | [ML-DSA](https://bigdataschool.ru/wiki/ml_dsa/) |
+| [data_lakehouse](data_lakehouse/) | [Data Lakehouse](https://bigdataschool.ru/wiki/data_lakehouse/) |

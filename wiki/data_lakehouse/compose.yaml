@@ -1,0 +1,81 @@
+# Образы: seaweedfs 4.48, iceberg-rest-fixture 1.10.1, spark 4.0.4, trino 484. Теги из брифа. Healthcheck iceberg-rest переопределён: встроенный в образе не проходит; с этой конфигурацией стенд прогнан 11.12.2026.
+# S3-ключи демо-стенда задаются через LAKEHOUSE_S3_ACCESS_KEY и LAKEHOUSE_S3_SECRET_KEY, литералов в файле нет
+name: wiki-data_lakehouse
+
+x-s3-env: &s3env
+  AWS_ACCESS_KEY_ID: ${LAKEHOUSE_S3_ACCESS_KEY:?export LAKEHOUSE_S3_ACCESS_KEY}
+  AWS_SECRET_ACCESS_KEY: ${LAKEHOUSE_S3_SECRET_KEY:?export LAKEHOUSE_S3_SECRET_KEY}
+  AWS_REGION: us-east-1
+
+services:
+  # Объектное хранилище: здесь лежит единственная копия данных (Parquet) и метаданные Iceberg
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.48
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+    volumes:
+      - ./s3.json:/etc/seaweedfs/s3.json:ro
+    ports:
+      - "127.0.0.1:8333:8333"
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null"]
+      interval: 5s
+      retries: 30
+
+  # Каталог: знает, какой metadata.json сейчас текущий у таблицы
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:1.10.1
+    environment:
+      <<: *s3env
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://seaweedfs:8333
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+    ports:
+      - "127.0.0.1:8181:8181"
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    mem_limit: 1g
+    # Встроенная проверка образа не проходит.
+    # Проверяем сами: GET /v1/config через bash /dev/tcp, curl и wget для этого не нужны.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/8181 && printf 'GET /v1/config HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -n1 <&3 | grep -q ' 200'"
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+
+  # Движок записи
+  spark:
+    image: apache/spark:4.0.4-scala2.13-java17-python3-ubuntu
+    command: ["tail", "-f", "/dev/null"]
+    environment:
+      <<: *s3env
+    volumes:
+      - ./jars:/opt/extra-jars:ro
+    depends_on:
+      - iceberg-rest
+    mem_limit: 4g
+
+  # Движок чтения: та же таблица через тот же каталог
+  trino:
+    image: trinodb/trino:484
+    environment:
+      LAKEHOUSE_S3_ACCESS_KEY: ${LAKEHOUSE_S3_ACCESS_KEY}
+      LAKEHOUSE_S3_SECRET_KEY: ${LAKEHOUSE_S3_SECRET_KEY}
+    volumes:
+      - ./trino_catalog:/etc/trino/catalog:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - iceberg-rest
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 5s
+      retries: 60
