@@ -1,0 +1,54 @@
+# Урок 9: Airflow 2.8.1, ClickHouse 26.8, SeaweedFS 4.48 (S3-совместимое хранилище вместо MinIO)
+# Самостоятельный стенд, остальные уроки для него не нужны. Порты открыты только на localhost
+name: airflow-lesson09
+
+services:
+  airflow:
+    build: .
+    command: standalone # веб-интерфейс, планировщик и SQLite в одном контейнере, только для обучения
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      # Подключения из статьи. Их же можно завести руками: Admin -> Connections
+      AIRFLOW_CONN_MY_CLICKHOUSE: "clickhouse://default:@clickhouse:9000/default"
+      AIRFLOW_CONN_MINIO_S3: '{"conn_type": "aws", "login": "demo", "password": "demo", "extra": {"endpoint_url": "http://s3:8333", "region_name": "us-east-1"}}'
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      s3:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      retries: 30
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8
+    environment:
+      # Без этой строки образ закрывает пользователю default без пароля вход по сети
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    ports:
+      - "127.0.0.1:8123:8123" # HTTP
+      - "127.0.0.1:9000:9000" # нативный протокол
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 5s
+      retries: 30
+
+  s3:
+    image: chrislusf/seaweedfs:4.48
+    command: server -dir=/data -s3 -s3.port=8333
+    ports:
+      - "127.0.0.1:8333:8333"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null"]
+      interval: 5s
+      retries: 30

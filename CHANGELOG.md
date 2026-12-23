@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Добавлено
+- `airflow_course/article09`: код урока 9 (Airflow и ClickHouse) восстановлен по тексту статьи, стенд прогнан.
 - `openrouter/article02`, `article04`, `article05`: страницы-указатели на папки `02_provider_routing`, `04_n8n`,
   `05_tool_calling`. На старые адреса ведут ссылки вышедших статей.
 
