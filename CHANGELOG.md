@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Добавлено
+- `openrouter/article02`, `article04`, `article05`: страницы-указатели на папки `02_provider_routing`, `04_n8n`,
+  `05_tool_calling`. На старые адреса ведут ссылки вышедших статей.
+
 ### Изменено
 - `ops/selfcheck.sh`: README.md в папке демо не обязателен, RUNBOOK.md и строка в оглавлении обязательны.
 
